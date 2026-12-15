@@ -65,6 +65,23 @@ python3 mg_report.py --bundle ./bundle
 
 The reports in this repository were generated with this flow against MongoDB `8.0.40`. The seed enables the profiler only while it generates its digest, then sets it back to `0` and drops `system.profile`; no profiler is left running.
 
+## Supported versions
+
+| Version | Replica set | Authenticated RS | Sharded cluster |
+|---|---|---|---|
+| MongoDB 6.0 | Validated live | Validated live | Commands exist; matrix to replay |
+| MongoDB 7.0 | Validated live | Validated live | Commands exist; matrix to replay |
+| MongoDB 8.0 | Validated live | Validated live | Validated live (8.0.40) |
+
+The sample fixture is a MongoDB `8.0.40` replica set. The bundle format and the
+report are identical across 6.0, 7.0 and 8.0; replica-set and keyfile
+authentication bundles are validated live on all three majors. The **sharded**
+path is validated live on **8.0.40 only** — the sharded 6.0 / 7.0 matrix is not
+replayed yet (version images to re-pull, tight disk), so it is unverified rather
+than supported. This sample bundle has the profiler off, so its report shows the
+*Profiling digest* (hashed shapes) but no *server profile* subsection; that
+subsection appears only for bundles collected while the profiler was active.
+
 ## What the report does not do
 
 - It is not a compliance certification.

@@ -4,7 +4,7 @@
     "generated_at": "2026-12-12T21:35:49Z",
     "integrity": "verified",
     "mgblitz_version": "1.0",
-    "path": "/root/work/mgblitz/examples/bundle",
+    "path": "bundle",
     "verified_files": 9
   },
   "databases": [
@@ -670,7 +670,7 @@
       "title": "Balancer inactif avec chunks déséquilibrés"
     }
   ],
-  "generated_at": "2026-12-15T10:42:49Z",
+  "generated_at": "2026-12-15T11:04:35Z",
   "instance": {
     "collected_at": "2026-12-12T21:35:49Z",
     "databases": [
@@ -795,7 +795,17 @@
     "present": true,
     "sources": [
       "blitz_bad_mongo"
-    ]
+    ],
+    "system_profile": {
+      "absent_reasons": [
+        "admin: profiler désactivé (was:0) — aucune visibilité sur les requêtes lentes",
+        "blitz_bad_mongo: profiler désactivé (was:0) — aucune visibilité sur les requêtes lentes"
+      ],
+      "entries": [],
+      "entry_count": 0,
+      "present": false,
+      "sources": []
+    }
   },
   "schema_version": "1.0",
   "scores": {
