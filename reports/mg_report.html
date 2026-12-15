@@ -3,30 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mgBlitzAudit — Rapport d'audit MongoDB</title>
+<title>mgBlitzAudit — Rapport d&#x27;audit MongoDB</title>
 <style>
 
 :root{
   --bg:#0d1117; --panel:#161b22; --panel2:#1f2630; --text:#e6edf3;
   --muted:#8b949e; --line:#30363d; --accent:#58a6ff; --pass:#f85149;
   --fail:#3fb950; --na:#8b949e; --high:#f85149; --med:#d29922; --low:#3fb950;
+  --code:#c9d1d9; --head:#dbe7f5; --thead:#11161e; --rowhover:#1a212b;
+  --detail:#11161e; --detailhead:#0d1219; --hero-a:#111a2b; --hero-b:#0d1117;
+  --herometa:#0b1018; --expanded-bg:rgba(88,166,255,.08);
+}
+body.light-mode{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#eef2f7; --text:#1f2933;
+  --muted:#5b6672; --line:#d4dbe4; --accent:#1d63d1; --pass:#c0392b;
+  --fail:#1f8a4c; --na:#5b6672; --high:#c0392b; --med:#a5701a; --low:#1f8a4c;
+  --code:#2b3440; --head:#2b3440; --thead:#e3e9f1; --rowhover:#e9eff7;
+  --detail:#eef2f7; --detailhead:#e3e9f1; --hero-a:#e8eefb; --hero-b:#f4f6fb;
+  --herometa:#eef2f7; --expanded-bg:#fff7e0;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;color:#c9d1d9;word-break:break-word}
-.hero{background:linear-gradient(135deg,#111a2b,#0d1117 60%);border-bottom:1px solid var(--line);padding:38px 28px;display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background-color .3s,color .3s}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;color:var(--code);word-break:break-word}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+.icon-slot{display:inline-flex;align-items:center}
+/* Barre de contrôles collante */
+.control-bar{position:sticky;top:0;z-index:200;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.control-bar-inner{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.theme-switch{background:var(--panel2);border:1px solid var(--line);padding:7px 14px;border-radius:50px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;color:var(--text);transition:all .2s}
+.theme-switch:hover{border-color:var(--accent);box-shadow:0 0 12px rgba(88,166,255,.25)}
+/* Navigation rapide */
+.nav-menu{max-width:1280px;margin:20px auto 0;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel);position:sticky;top:58px;z-index:150}
+.nav-menu strong{color:var(--muted);margin-right:8px;font-weight:600}
+.nav-menu a{text-decoration:none;color:var(--text);font-weight:500;padding:6px 13px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);transition:all .25s;font-size:.9em}
+.nav-menu a:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 60%);border-bottom:1px solid var(--line);padding:38px 28px;display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
 .hero-main{max-width:760px}
 .eyebrow{margin:0 0 8px;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700}
 h1{margin:0;font-size:2.15rem;letter-spacing:-.02em}
 .subtitle{margin:10px 0 0;color:var(--muted);font-size:1.02rem}
 .hero-meta{display:grid;gap:10px;min-width:330px}
-.hero-meta div{display:flex;flex-direction:column;background:#0b1018;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.hero-meta div{display:flex;flex-direction:column;background:var(--herometa);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 .hero-meta span{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
 .hero-meta strong,.hero-meta code{font-size:.9rem}
 main{max-width:1280px;margin:0 auto;padding:26px 20px 60px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 h2{margin:0 0 12px;font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:9px}
-h3{margin:22px 0 10px;font-size:1.06rem;color:#dbe7f5}
+h3{margin:22px 0 10px;font-size:1.06rem;color:var(--head)}
 h4{margin:20px 0 8px;font-size:.92rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 p{margin:8px 0}
 .legend,.note{color:var(--muted);font-size:.86rem}
@@ -37,9 +60,9 @@ p{margin:8px 0}
 .metric strong{font-size:1.15rem}
 table{border-collapse:collapse;width:100%;margin:10px 0 16px}
 th,td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid var(--line)}
-thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#11161e;position:sticky;top:0}
-tbody tr:hover{background:#1a212b}
-th[scope=row]{font-weight:600;color:#dbe7f5}
+thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--thead);position:sticky;top:0}
+tbody tr:hover{background:var(--rowhover)}
+th[scope=row]{font-weight:600;color:var(--head)}
 .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;white-space:nowrap}
 .badge.pass{background:rgba(248,81,73,.14);color:var(--pass);border:1px solid rgba(248,81,73,.35)}
 .badge.fail{background:rgba(63,185,80,.14);color:var(--fail);border:1px solid rgba(63,185,80,.35)}
@@ -51,227 +74,257 @@ th[scope=row]{font-weight:600;color:#dbe7f5}
 .sev.low{background:rgba(63,185,80,.14);color:#56d364}
 .risk{font-weight:700}
 .risk.high{color:var(--high)} .risk.med{color:var(--med)} .risk.low{color:var(--low)} .risk.na{color:var(--muted)}
-.evidence{max-width:520px;color:#c9d1d9}
+.evidence{max-width:520px;color:var(--code)}
 .muted{color:var(--muted);font-size:.78rem}
 .detail-row td{padding:0 9px 12px}
-details{background:#11161e;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
+details{background:var(--detail);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
 summary{cursor:pointer;color:var(--accent);font-size:.86rem}
 table.inner{margin:8px 0 2px}
-table.inner thead th{background:#0d1219}
+table.inner thead th{background:var(--detailhead)}
 .hash{display:inline-block;max-width:430px;overflow-wrap:anywhere}
+/* Blocs requêtes / extensibles et copiables */
+.query-wrapper{position:relative;display:flex;align-items:flex-start;gap:8px}
+.query-content{flex-grow:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;max-height:3.1em;word-break:break-word;cursor:pointer}
+.query-content.no-clamp{-webkit-line-clamp:unset;max-height:none;overflow:visible;cursor:default}
+.query-content.expanded{-webkit-line-clamp:unset;max-height:none;overflow:visible;background:var(--expanded-bg);border-left:3px solid var(--accent);padding:8px 11px;border-radius:0 8px 8px 0;white-space:pre-wrap}
+.copy-btn{padding:4px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:all .2s;opacity:0;display:inline-flex;align-items:center;justify-content:center}
+.query-wrapper:hover .copy-btn{opacity:1}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.copy-btn.copied{background:#10b981;color:#fff;border-color:#10b981}
+/* Retour en haut */
+#backToTop{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:var(--accent);color:#fff;border:none;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.3);transition:all .3s;z-index:1000}
+#backToTop:hover{transform:translateY(-5px)}
+#backToTop .icon{width:22px;height:22px;stroke:#fff}
 .foot{max-width:1280px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:.8rem}
+.timestamp{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-weight:500}
 ul{margin:8px 0;padding-left:22px}
 li{margin:5px 0}
-@media(max-width:720px){.hero{padding:26px 18px}h1{font-size:1.6rem}.card{padding:16px}th,td{padding:6px}}
-@media print{body{background:#fff;color:#111}.card{box-shadow:none;break-inside:avoid}.hero{background:#fff;border-bottom:2px solid #111}}
+@media(max-width:720px){.hero{padding:26px 18px}h1{font-size:1.6rem}.card{padding:16px}th,td{padding:6px}.control-bar-inner{justify-content:center}}
+@media print{body{background:#fff;color:#111}.card{box-shadow:none;break-inside:avoid}.hero{background:#fff;border-bottom:2px solid #111}.control-bar,#backToTop,.copy-btn{display:none!important}}
 
 </style>
 </head>
 <body>
+<div class="control-bar">
+<div class="control-bar-inner">
+<button type="button" class="theme-switch" id="query-toggle-btn" onclick="toggleQueries()" title="Replier ou déplier toutes les requêtes" aria-label="Replier ou déplier toutes les requêtes"><span id="query-toggle-text" data-i18n="queries_toggle">COURT / LONG</span></button>
+<button type="button" class="theme-switch" onclick="toggleLanguage()" title="Basculer la langue FR/EN" aria-label="Basculer la langue FR/EN"><span id="lang-icon" class="icon-slot"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span> <span id="lang-text" data-i18n="lang_toggle">EN</span></button>
+<button type="button" class="theme-switch" onclick="toggleTheme()" title="Basculer le thème sombre/clair" aria-label="Basculer le thème sombre/clair"><span id="theme-icon" class="icon-slot"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span> <span id="theme-text" data-i18n="theme_dark_label">Mode clair</span></button>
+</div>
+</div>
+<nav class="nav-menu" aria-label="Navigation">
+<strong data-i18n="nav_title">Navigation rapide :</strong>
+<a href="#synthese" data-i18n="nav_synthese">Synthèse</a>
+<a href="#findings" data-i18n="nav_findings">Findings par axe</a>
+<a href="#bases" data-i18n="nav_bases">Index et collections</a>
+<a href="#replication" data-i18n="nav_replication">Réplication</a>
+<a href="#profilage" data-i18n="nav_profiling">Digest de profilage</a>
+<a href="#limites" data-i18n="nav_limits">Limites</a>
+</nav>
 <header class="hero">
 <div class="hero-main">
-<p class="eyebrow">mgBlitzAudit · analyse hors-ligne</p>
-<h1>Rapport d'audit MongoDB</h1>
-<p class="subtitle">Topologie <strong>replica_set</strong> · MongoDB <strong>8.0.40</strong> · rs0</p>
+<p class="eyebrow" data-i18n="eyebrow">mgBlitzAudit · analyse hors-ligne</p>
+<h1 data-i18n="report_title">Rapport d'audit MongoDB</h1>
+<p class="subtitle"><span data-i18n="subtitle_topology">Topologie</span> <strong>replica_set</strong> · MongoDB <strong>8.0.40</strong> · rs0</p>
 </div>
 <div class="hero-meta">
-<div><span>Collecte</span><strong>2026-12-12T21:35:49Z</strong></div>
-<div><span>Rapport généré</span><strong>2026-12-15T09:33:34Z</strong></div>
-<div><span>Empreinte bundle</span><code>33eec68179e6fefddd53d367e4d6956174d3ec92a90cfce50aaa6d06b6e2d8c0</code></div>
-<div><span>Intégrité</span><strong>verified (9 fichiers)</strong></div>
+<div><span data-i18n="hero_collected">Collecte</span><strong>2026-12-12T21:35:49Z</strong></div>
+<div><span data-i18n="hero_generated">Rapport généré</span><strong>2026-12-15T10:42:49Z</strong></div>
+<div><span data-i18n="hero_fingerprint">Empreinte bundle</span><code>33eec68179e6fefddd53d367e4d6956174d3ec92a90cfce50aaa6d06b6e2d8c0</code></div>
+<div><span data-i18n="hero_integrity">Intégrité</span><strong><span data-i18n="integrity_verified">vérifié</span> (9 <span data-i18n="integrity_files_suffix">fichiers</span>)</strong></div>
 </div>
 </header>
 <main>
 <section id="synthese" class="card">
-<h2>Synthèse</h2>
-<p class="legend">Statuts : <strong>PASS</strong> = finding ou anti-pattern confirmé ; <strong>FAIL</strong> = contrôle non déclenché (finding non détecté) ; <strong>NA</strong> = non applicable avec motivation. Les contrôles hors topologie ne sont pas comptés.</p>
+<h2 data-i18n="h2_summary">Synthèse</h2>
+<p class="legend" data-i18n="summary_legend">Statuts : <strong>PASS</strong> = finding ou anti-pattern confirmé ; <strong>FAIL</strong> = contrôle non déclenché (finding non détecté) ; <strong>NA</strong> = non applicable avec motivation. Les contrôles hors topologie ne sont pas comptés.</p>
 <div class="metrics">
-<div class="metric"><span>Findings confirmés (PASS)</span><strong>13</strong></div>
-<div class="metric"><span>Non détectés (FAIL)</span><strong>0</strong></div>
-<div class="metric"><span>Non applicables (NA)</span><strong>2</strong></div>
-<div class="metric"><span>Hors périmètre</span><strong>4</strong></div>
-<div class="metric"><span>Contrôles dans le périmètre</span><strong>15 / 19</strong></div>
+<div class="metric"><span data-i18n="metric_pass">Findings confirmés (PASS)</span><strong>13</strong></div>
+<div class="metric"><span data-i18n="metric_fail">Non détectés (FAIL)</span><strong>0</strong></div>
+<div class="metric"><span data-i18n="metric_na">Non applicables (NA)</span><strong>2</strong></div>
+<div class="metric"><span data-i18n="metric_oos">Hors périmètre</span><strong>4</strong></div>
+<div class="metric"><span data-i18n="metric_in_scope">Contrôles dans le périmètre</span><strong>15 / 19</strong></div>
 </div>
-<table class="grid scores"><thead><tr><th>Axe</th><th>Dans le périmètre</th><th>PASS</th><th>FAIL</th><th>NA</th><th>Hors périmètre</th><th>Score de risque</th></tr></thead><tbody>
-<tr><th scope="row">Performance</th><td>9</td><td>8</td><td>0</td><td>1</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
-<tr><th scope="row">Stabilité</th><td>3</td><td>2</td><td>0</td><td>1</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
-<tr><th scope="row">Sécurité</th><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
-<tr><th scope="row">Sharding</th><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td><span class="risk na">aucun contrôle applicable</span></td></tr>
+<table class="grid scores"><thead><tr><th data-i18n="th_axis">Axe</th><th data-i18n="th_in_scope">Dans le périmètre</th><th data-i18n="th_pass">PASS</th><th data-i18n="th_fail">FAIL</th><th data-i18n="th_na">NA</th><th data-i18n="th_oos">Hors périmètre</th><th data-i18n="th_score">Score de risque</th></tr></thead><tbody>
+<tr><th scope="row" data-i18n="axis_performance">Performance</th><td>9</td><td>8</td><td>0</td><td>1</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
+<tr><th scope="row" data-i18n="axis_stability">Stabilité</th><td>3</td><td>2</td><td>0</td><td>1</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
+<tr><th scope="row" data-i18n="axis_security">Sécurité</th><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td><span class="risk high">100.0 / 100</span></td></tr>
+<tr><th scope="row" data-i18n="axis_sharding">Sharding</th><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td><span class="risk na">aucun contrôle applicable</span></td></tr>
 </tbody></table>
-<p class="note">Le score de risque est le pourcentage de contrôles applicables confirmés (PASS / (PASS + FAIL)), de 0 à 100 ; un score élevé signale une exposition confirmée. Les NA sont exclus.</p>
+<p class="note" data-i18n="summary_note">Le score de risque est le pourcentage de contrôles applicables confirmés (PASS / (PASS + FAIL)), de 0 à 100 ; un score élevé signale une exposition confirmée. Les NA sont exclus.</p>
 </section>
 <section id="findings" class="card">
-<h2>Findings par axe</h2>
-<h3>Performance</h3>
-<table class="grid findings"><thead><tr><th>ID</th><th>Gravité</th><th>Titre</th><th>Statut</th><th>Preuve mesurée</th><th>Recommandation</th></tr></thead><tbody>
-<tr><td><code>PERF-M01</code></td><td><span class="sev med">MED</span></td><td>Index jamais utilisé</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">mg_seed_orders.ix_seed_never_used : accesses.ops=0, since=2026-12-12T21:33:32.277000+00:00 (âge 137s &gt;= 120s)</td><td>Supprimer l&#x27;index inutilisé ou confirmer son usage sur une fenêtre $indexStats suffisante.</td></tr>
-<tr><td><code>PERF-M02</code></td><td><span class="sev med">MED</span></td><td>Index redondant</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_redundant : ix_seed_a est préfixe de ix_seed_a_b</td><td>Supprimer l&#x27;index dont la clé est le préfixe strict d&#x27;un autre index.</td></tr>
-<tr><td><code>PERF-M03</code></td><td><span class="sev high">HIGH</span></td><td>Collection scannée sans index</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_orders : collectionScans.nonTailable=210</td><td>Créer un index couvrant les filtres ou réécrire la requête pour éviter le collection scan.</td></tr>
-<tr><td><code>PERF-M04</code></td><td><span class="sev high">HIGH</span></td><td>Ratio documents examinés / retournés élevé</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_orders : avgDocsExamined=20000, avgNreturned=1, ratio=20000</td><td>Ajouter ou adapter l&#x27;index, revoir la sélectivité et la forme des requêtes.</td></tr>
-<tr><td><code>PERF-M05</code></td><td><span class="sev med">MED</span></td><td>Index TTL mal configuré</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_ttl.ix_seed_ttl_bad : expireAfterSeconds=31536000</td><td>Corriger expireAfterSeconds et le champ date, ou supprimer l&#x27;index TTL inopérant.</td></tr>
-<tr><td><code>PERF-M07</code></td><td><span class="sev high">HIGH</span></td><td>Fenêtre d&#x27;oplog trop courte</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">oplog configuré=990 Mo, fenêtre=0.04 h (&lt; 24 h ou &lt; 1024 Mo)</td><td>Étendre l&#x27;oplog à au moins 24 h de rétention ou 1024 Mo.</td></tr>
-<tr><td><code>PERF-M08</code></td><td><span class="sev low">LOW</span></td><td>Index très large</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_wide.ix_seed_wide_bad (6 champs)</td><td>Réduire le nombre de champs et ordonner les clés selon la sélectivité réelle.</td></tr>
-<tr><td><code>PERF-M09</code></td><td><span class="sev high">HIGH</span></td><td>Collection sans index secondaire</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">blitz_bad_mongo.mg_seed_noindex; blitz_bad_mongo.blitz_seed_meta</td><td>Créer un index secondaire adapté aux accès de la collection.</td></tr>
+<h2 data-i18n="h2_findings">Findings par axe</h2>
+<h3 data-i18n="axis_performance">Performance</h3>
+<table class="grid findings"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_severity">Gravité</th><th data-i18n="th_title">Titre</th><th data-i18n="th_status">Statut</th><th data-i18n="th_evidence">Preuve mesurée</th><th data-i18n="th_recommendation">Recommandation</th></tr></thead><tbody>
+<tr><td><code>PERF-M01</code></td><td><span class="sev med">MED</span></td><td data-i18n="ctrl_PERF-M01_title" data-en="Index never used">Index jamais utilisé</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">mg_seed_orders.ix_seed_never_used : accesses.ops=0, since=2026-12-12T21:33:32.277000+00:00 (âge 137s &gt;= 120s)</div><button type="button" class="copy-btn" data-copy="mg_seed_orders.ix_seed_never_used : accesses.ops=0, since=2026-12-12T21:33:32.277000+00:00 (âge 137s &gt;= 120s)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M01_rec" data-en="Drop the unused index or confirm its usage over a sufficiently long $indexStats window.">Supprimer l&#x27;index inutilisé ou confirmer son usage sur une fenêtre $indexStats suffisante.</td></tr>
+<tr><td><code>PERF-M02</code></td><td><span class="sev med">MED</span></td><td data-i18n="ctrl_PERF-M02_title" data-en="Redundant index">Index redondant</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_redundant : ix_seed_a est préfixe de ix_seed_a_b</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_redundant : ix_seed_a est préfixe de ix_seed_a_b" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M02_rec" data-en="Drop the index whose key is a strict prefix of another index.">Supprimer l&#x27;index dont la clé est le préfixe strict d&#x27;un autre index.</td></tr>
+<tr><td><code>PERF-M03</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_PERF-M03_title" data-en="Collection scanned without an index">Collection scannée sans index</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_orders : collectionScans.nonTailable=210</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_orders : collectionScans.nonTailable=210" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M03_rec" data-en="Create a covering index for the filters or rewrite the query to avoid the collection scan.">Créer un index couvrant les filtres ou réécrire la requête pour éviter le collection scan.</td></tr>
+<tr><td><code>PERF-M04</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_PERF-M04_title" data-en="High examined-to-returned document ratio">Ratio documents examinés / retournés élevé</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_orders : avgDocsExamined=20000, avgNreturned=1, ratio=20000</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_orders : avgDocsExamined=20000, avgNreturned=1, ratio=20000" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M04_rec" data-en="Add or adjust the index, revisit selectivity and query shape.">Ajouter ou adapter l&#x27;index, revoir la sélectivité et la forme des requêtes.</td></tr>
+<tr><td><code>PERF-M05</code></td><td><span class="sev med">MED</span></td><td data-i18n="ctrl_PERF-M05_title" data-en="Misconfigured TTL index">Index TTL mal configuré</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_ttl.ix_seed_ttl_bad : expireAfterSeconds=31536000</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_ttl.ix_seed_ttl_bad : expireAfterSeconds=31536000" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M05_rec" data-en="Fix expireAfterSeconds and the date field, or drop the inoperative TTL index.">Corriger expireAfterSeconds et le champ date, ou supprimer l&#x27;index TTL inopérant.</td></tr>
+<tr><td><code>PERF-M07</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_PERF-M07_title" data-en="Oplog window too short">Fenêtre d&#x27;oplog trop courte</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">oplog configuré=990 Mo, fenêtre=0.04 h (&lt; 24 h ou &lt; 1024 Mo)</div><button type="button" class="copy-btn" data-copy="oplog configuré=990 Mo, fenêtre=0.04 h (&lt; 24 h ou &lt; 1024 Mo)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M07_rec" data-en="Extend the oplog to at least 24 h of retention or 1024 MB.">Étendre l&#x27;oplog à au moins 24 h de rétention ou 1024 Mo.</td></tr>
+<tr><td><code>PERF-M08</code></td><td><span class="sev low">LOW</span></td><td data-i18n="ctrl_PERF-M08_title" data-en="Very wide index">Index très large</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_wide.ix_seed_wide_bad (6 champs)</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_wide.ix_seed_wide_bad (6 champs)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M08_rec" data-en="Reduce the number of fields and order keys by real selectivity.">Réduire le nombre de champs et ordonner les clés selon la sélectivité réelle.</td></tr>
+<tr><td><code>PERF-M09</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_PERF-M09_title" data-en="Collection without a secondary index">Collection sans index secondaire</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">blitz_bad_mongo.mg_seed_noindex; blitz_bad_mongo.blitz_seed_meta</div><button type="button" class="copy-btn" data-copy="blitz_bad_mongo.mg_seed_noindex; blitz_bad_mongo.blitz_seed_meta" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_PERF-M09_rec" data-en="Create a secondary index suited to the collection&#x27;s access patterns.">Créer un index secondaire adapté aux accès de la collection.</td></tr>
 </tbody></table>
-<h4>Non applicables — motivations</h4>
-<table class="grid na-table"><thead><tr><th>ID</th><th>Titre</th><th>Portée</th><th>Motivation mesurée</th></tr></thead><tbody>
-<tr><td><code>PERF-M06</code></td><td>Cache WiredTiger saturé</td><td>dans le périmètre</td><td>cache non saturé sur ce jeu de test : 22741331/268435456 octets (8.5 % &lt; 80 %)</td></tr>
+<h4 data-i18n="h4_na">Non applicables — motivations</h4>
+<table class="grid na-table"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_title">Titre</th><th data-i18n="th_scope">Portée</th><th data-i18n="th_na_reason">Motivation mesurée</th></tr></thead><tbody>
+<tr><td><code>PERF-M06</code></td><td data-i18n="ctrl_PERF-M06_title" data-en="WiredTiger cache saturated">Cache WiredTiger saturé</td><td data-i18n="scope_in">dans le périmètre</td><td><div class="query-wrapper"><div class="query-content">cache non saturé sur ce jeu de test : 22741331/268435456 octets (8.5 % &lt; 80 %)</div><button type="button" class="copy-btn" data-copy="cache non saturé sur ce jeu de test : 22741331/268435456 octets (8.5 % &lt; 80 %)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
 </tbody></table>
-<h3>Stabilité</h3>
-<table class="grid findings"><thead><tr><th>ID</th><th>Gravité</th><th>Titre</th><th>Statut</th><th>Preuve mesurée</th><th>Recommandation</th></tr></thead><tbody>
-<tr><td><code>STAB-M01</code></td><td><span class="sev high">HIGH</span></td><td>Profilage non remis à zéro</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">profilage à 0 : admin was=0, blitz_bad_mongo was=0</td><td>Arrêter le profiler après la collecte et supprimer les entrées de diagnostic.</td></tr>
-<tr><td><code>STAB-M03</code></td><td><span class="sev high">HIGH</span></td><td>Write concern majoritaire absent</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">defaultWriteConcern w=1 (majoritaire absent)</td><td>Définir defaultWriteConcern w=majority pour les écritures du cluster.</td></tr>
+<h3 data-i18n="axis_stability">Stabilité</h3>
+<table class="grid findings"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_severity">Gravité</th><th data-i18n="th_title">Titre</th><th data-i18n="th_status">Statut</th><th data-i18n="th_evidence">Preuve mesurée</th><th data-i18n="th_recommendation">Recommandation</th></tr></thead><tbody>
+<tr><td><code>STAB-M01</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_STAB-M01_title" data-en="Profiling not reset">Profilage non remis à zéro</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">profilage à 0 : admin was=0, blitz_bad_mongo was=0</div><button type="button" class="copy-btn" data-copy="profilage à 0 : admin was=0, blitz_bad_mongo was=0" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_STAB-M01_rec" data-en="Stop the profiler after collection and remove the diagnostic entries.">Arrêter le profiler après la collecte et supprimer les entrées de diagnostic.</td></tr>
+<tr><td><code>STAB-M03</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_STAB-M03_title" data-en="Majority write concern missing">Write concern majoritaire absent</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">defaultWriteConcern w=1 (majoritaire absent)</div><button type="button" class="copy-btn" data-copy="defaultWriteConcern w=1 (majoritaire absent)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_STAB-M03_rec" data-en="Set defaultWriteConcern w=majority for cluster writes.">Définir defaultWriteConcern w=majority pour les écritures du cluster.</td></tr>
 </tbody></table>
-<h4>Non applicables — motivations</h4>
-<table class="grid na-table"><thead><tr><th>ID</th><th>Titre</th><th>Portée</th><th>Motivation mesurée</th></tr></thead><tbody>
-<tr><td><code>STAB-M02</code></td><td>Secondaire en retard</td><td>dans le périmètre</td><td>aucun retard &gt; 60s (max 0s)</td></tr>
+<h4 data-i18n="h4_na">Non applicables — motivations</h4>
+<table class="grid na-table"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_title">Titre</th><th data-i18n="th_scope">Portée</th><th data-i18n="th_na_reason">Motivation mesurée</th></tr></thead><tbody>
+<tr><td><code>STAB-M02</code></td><td data-i18n="ctrl_STAB-M02_title" data-en="Secondary lagging behind">Secondaire en retard</td><td data-i18n="scope_in">dans le périmètre</td><td><div class="query-wrapper"><div class="query-content no-clamp">aucun retard &gt; 60s (max 0s)</div><button type="button" class="copy-btn" data-copy="aucun retard &gt; 60s (max 0s)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
 </tbody></table>
-<h3>Sécurité</h3>
-<table class="grid findings"><thead><tr><th>ID</th><th>Gravité</th><th>Titre</th><th>Statut</th><th>Preuve mesurée</th><th>Recommandation</th></tr></thead><tbody>
-<tr><td><code>SEC-M01</code></td><td><span class="sev crit">CRIT</span></td><td>Authentification désactivée</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">authorizationEnabled=false (security.authorization absent/disabled)</td><td>Activer authorization avec keyfile ou SCRAM et interdire les accès anonymes.</td></tr>
-<tr><td><code>SEC-M02</code></td><td><span class="sev high">HIGH</span></td><td>Utilisateur trop privilégié</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">mg_seed_overprivileged rôle large [&#x27;root&#x27;]</td><td>Appliquer le moindre privilège : réduire les rôles root, clusterAdmin et AnyDatabase.</td></tr>
-<tr><td><code>SEC-M03</code></td><td><span class="sev high">HIGH</span></td><td>TLS désactivé</td><td><span class="badge pass">PASS · finding confirmé</span></td><td class="evidence">TLS mode=&#x27;not_configured&#x27;, certificateKeyFile_present=False</td><td>Activer TLS avec des certificats valides et désactiver les connexions en clair.</td></tr>
+<h3 data-i18n="axis_security">Sécurité</h3>
+<table class="grid findings"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_severity">Gravité</th><th data-i18n="th_title">Titre</th><th data-i18n="th_status">Statut</th><th data-i18n="th_evidence">Preuve mesurée</th><th data-i18n="th_recommendation">Recommandation</th></tr></thead><tbody>
+<tr><td><code>SEC-M01</code></td><td><span class="sev crit">CRIT</span></td><td data-i18n="ctrl_SEC-M01_title" data-en="Authentication disabled">Authentification désactivée</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">authorizationEnabled=false (security.authorization absent/disabled)</div><button type="button" class="copy-btn" data-copy="authorizationEnabled=false (security.authorization absent/disabled)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_SEC-M01_rec" data-en="Enable authorization with a keyfile or SCRAM and forbid anonymous access.">Activer authorization avec keyfile ou SCRAM et interdire les accès anonymes.</td></tr>
+<tr><td><code>SEC-M02</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_SEC-M02_title" data-en="Over-privileged user">Utilisateur trop privilégié</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">mg_seed_overprivileged rôle large [&#x27;root&#x27;]</div><button type="button" class="copy-btn" data-copy="mg_seed_overprivileged rôle large [&#x27;root&#x27;]" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_SEC-M02_rec" data-en="Apply least privilege: reduce root, clusterAdmin and AnyDatabase roles.">Appliquer le moindre privilège : réduire les rôles root, clusterAdmin et AnyDatabase.</td></tr>
+<tr><td><code>SEC-M03</code></td><td><span class="sev high">HIGH</span></td><td data-i18n="ctrl_SEC-M03_title" data-en="TLS disabled">TLS désactivé</td><td><span class="badge pass" data-i18n="badge_pass" data-fr="PASS · finding confirmé" data-en="PASS · confirmed finding">PASS · finding confirmé</span></td><td class="evidence"><div class="query-wrapper"><div class="query-content">TLS mode=&#x27;not_configured&#x27;, certificateKeyFile_present=False</div><button type="button" class="copy-btn" data-copy="TLS mode=&#x27;not_configured&#x27;, certificateKeyFile_present=False" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td data-i18n="ctrl_SEC-M03_rec" data-en="Enable TLS with valid certificates and disable plaintext connections.">Activer TLS avec des certificats valides et désactiver les connexions en clair.</td></tr>
 </tbody></table>
-<h3>Sharding</h3>
-<p class="note">Aucun finding confirmé ou non détecté sur cet axe dans le périmètre.</p>
-<h4>Non applicables — motivations</h4>
-<table class="grid na-table"><thead><tr><th>ID</th><th>Titre</th><th>Portée</th><th>Motivation mesurée</th></tr></thead><tbody>
-<tr><td><code>SHARD-M01</code></td><td>Chunks jumbo présents</td><td>hors topologie</td><td>topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</td></tr>
-<tr><td><code>SHARD-M02</code></td><td>Clé de shard faible</td><td>hors topologie</td><td>topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</td></tr>
-<tr><td><code>SHARD-M03</code></td><td>Chunks déséquilibrés</td><td>hors topologie</td><td>topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</td></tr>
-<tr><td><code>SHARD-M04</code></td><td>Balancer inactif avec chunks déséquilibrés</td><td>hors topologie</td><td>topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</td></tr>
+<h3 data-i18n="axis_sharding">Sharding</h3>
+<p class="note" data-i18n="no_findings_axis">Aucun finding confirmé ou non détecté sur cet axe dans le périmètre.</p>
+<h4 data-i18n="h4_na">Non applicables — motivations</h4>
+<table class="grid na-table"><thead><tr><th data-i18n="th_id">ID</th><th data-i18n="th_title">Titre</th><th data-i18n="th_scope">Portée</th><th data-i18n="th_na_reason">Motivation mesurée</th></tr></thead><tbody>
+<tr><td><code>SHARD-M01</code></td><td data-i18n="ctrl_SHARD-M01_title" data-en="Jumbo chunks present">Chunks jumbo présents</td><td data-i18n="scope_out">hors topologie</td><td><div class="query-wrapper"><div class="query-content">topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</div><button type="button" class="copy-btn" data-copy="topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
+<tr><td><code>SHARD-M02</code></td><td data-i18n="ctrl_SHARD-M02_title" data-en="Weak shard key">Clé de shard faible</td><td data-i18n="scope_out">hors topologie</td><td><div class="query-wrapper"><div class="query-content">topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</div><button type="button" class="copy-btn" data-copy="topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
+<tr><td><code>SHARD-M03</code></td><td data-i18n="ctrl_SHARD-M03_title" data-en="Unbalanced chunks">Chunks déséquilibrés</td><td data-i18n="scope_out">hors topologie</td><td><div class="query-wrapper"><div class="query-content">topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</div><button type="button" class="copy-btn" data-copy="topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
+<tr><td><code>SHARD-M04</code></td><td data-i18n="ctrl_SHARD-M04_title" data-en="Balancer inactive with unbalanced chunks">Balancer inactif avec chunks déséquilibrés</td><td data-i18n="scope_out">hors topologie</td><td><div class="query-wrapper"><div class="query-content">topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)</div><button type="button" class="copy-btn" data-copy="topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
 </tbody></table>
 </section>
 <section id="bases" class="card">
-<h2>Index et collections par base</h2>
-<h3>Base <code>admin</code></h3>
+<h2 data-i18n="h2_databases">Index et collections par base</h2>
+<h3><span data-i18n="db_prefix">Base</span> <code>admin</code></h3>
 <div class="metrics compact">
-<div class="metric"><span>Collections</span><strong>3</strong></div>
-<div class="metric"><span>Documents</span><strong>5</strong></div>
-<div class="metric"><span>Données</span><strong>832 o</strong></div>
-<div class="metric"><span>Index</span><strong>4</strong></div>
-<div class="metric"><span>Taille index</span><strong>96.00 Ko (98 304 o)</strong></div>
-<div class="metric"><span>Taille totale</span><strong>172.00 Ko (176 128 o)</strong></div>
+<div class="metric"><span data-i18n="metric_collections">Collections</span><strong>3</strong></div>
+<div class="metric"><span data-i18n="metric_documents">Documents</span><strong>5</strong></div>
+<div class="metric"><span data-i18n="metric_data">Données</span><strong>832 o</strong></div>
+<div class="metric"><span data-i18n="metric_indexes">Index</span><strong>4</strong></div>
+<div class="metric"><span data-i18n="metric_index_size">Taille index</span><strong>96.00 Ko (98 304 o)</strong></div>
+<div class="metric"><span data-i18n="metric_total_size">Taille totale</span><strong>172.00 Ko (176 128 o)</strong></div>
 </div>
-<table class="grid collections"><thead><tr><th>Collection</th><th>Documents</th><th>Données</th><th>Stockage</th><th>Index</th><th>Scans</th><th>TTL</th><th>Redondances</th></tr></thead><tbody>
+<table class="grid collections"><thead><tr><th data-i18n="th_collection">Collection</th><th data-i18n="th_documents">Documents</th><th data-i18n="th_data">Données</th><th data-i18n="th_storage">Stockage</th><th data-i18n="th_index_count">Index</th><th data-i18n="th_scans">Scans</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_redundancies">Redondances</th></tr></thead><tbody>
 <tr><td><strong>system.keys</strong><div class="muted">collection</div></td><td>2</td><td>170 o</td><td>20.00 Ko (20 480 o)</td><td>1<div class="muted">20.00 Ko (20 480 o)</div></td><td>1</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de system.keys (1)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:14.818Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> system.keys (1)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:14.818Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>system.users</strong><div class="muted">collection</div></td><td>1</td><td>558 o</td><td>20.00 Ko (20 480 o)</td><td>2<div class="muted">40.00 Ko (40 960 o)</div></td><td>0</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de system.users (2)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:25.560Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
-<tr><td><code>user_1_db_1</code></td><td><code>{&quot;db&quot;: 1, &quot;user&quot;: 1}</code></td><td>2</td><td>5</td><td>2026-12-12T21:33:25.564Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> system.users (2)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:25.560Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
+<tr><td><code>user_1_db_1</code></td><td><div class="query-wrapper"><div class="query-content"><code>{&quot;db&quot;: 1, &quot;user&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;db&amp;quot;: 1, &amp;quot;user&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>2</td><td>5</td><td>2026-12-12T21:33:25.564Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>system.version</strong><div class="muted">collection</div></td><td>2</td><td>104 o</td><td>36.00 Ko (36 864 o)</td><td>1<div class="muted">36.00 Ko (36 864 o)</div></td><td>2</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de system.version (1)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>6</td><td>2026-12-12T21:33:03.469Z</td><td>—</td><td>36.00 Ko (36 864 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> system.version (1)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>6</td><td>2026-12-12T21:33:03.469Z</td><td>—</td><td>36.00 Ko (36 864 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 </tbody></table>
-<h3>Base <code>blitz_bad_mongo</code></h3>
+<h3><span data-i18n="db_prefix">Base</span> <code>blitz_bad_mongo</code></h3>
 <div class="metrics compact">
-<div class="metric"><span>Collections</span><strong>6</strong></div>
-<div class="metric"><span>Documents</span><strong>24 031</strong></div>
-<div class="metric"><span>Données</span><strong>2.35 Mo (2 460 167 o)</strong></div>
-<div class="metric"><span>Index</span><strong>14</strong></div>
-<div class="metric"><span>Taille index</span><strong>1.34 Mo (1 409 024 o)</strong></div>
-<div class="metric"><span>Taille totale</span><strong>2.12 Mo (2 220 032 o)</strong></div>
+<div class="metric"><span data-i18n="metric_collections">Collections</span><strong>6</strong></div>
+<div class="metric"><span data-i18n="metric_documents">Documents</span><strong>24 031</strong></div>
+<div class="metric"><span data-i18n="metric_data">Données</span><strong>2.35 Mo (2 460 167 o)</strong></div>
+<div class="metric"><span data-i18n="metric_indexes">Index</span><strong>14</strong></div>
+<div class="metric"><span data-i18n="metric_index_size">Taille index</span><strong>1.34 Mo (1 409 024 o)</strong></div>
+<div class="metric"><span data-i18n="metric_total_size">Taille totale</span><strong>2.12 Mo (2 220 032 o)</strong></div>
 </div>
-<table class="grid collections"><thead><tr><th>Collection</th><th>Documents</th><th>Données</th><th>Stockage</th><th>Index</th><th>Scans</th><th>TTL</th><th>Redondances</th></tr></thead><tbody>
+<table class="grid collections"><thead><tr><th data-i18n="th_collection">Collection</th><th data-i18n="th_documents">Documents</th><th data-i18n="th_data">Données</th><th data-i18n="th_storage">Stockage</th><th data-i18n="th_index_count">Index</th><th data-i18n="th_scans">Scans</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_redundancies">Redondances</th></tr></thead><tbody>
 <tr><td><strong>blitz_seed_meta</strong><div class="muted">collection</div></td><td>1</td><td>1.64 Ko (1 677 o)</td><td>20.00 Ko (20 480 o)</td><td>1<div class="muted">20.00 Ko (20 480 o)</div></td><td>0</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de blitz_seed_meta (1)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>2</td><td>2026-12-12T21:33:25.371Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> blitz_seed_meta (1)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>2</td><td>2026-12-12T21:33:25.371Z</td><td>—</td><td>20.00 Ko (20 480 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>mg_seed_noindex</strong><div class="muted">collection</div></td><td>2 000</td><td>148.05 Ko (151 600 o)</td><td>56.00 Ko (57 344 o)</td><td>1<div class="muted">64.00 Ko (65 536 o)</div></td><td>120</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de mg_seed_noindex (1)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.484Z</td><td>—</td><td>64.00 Ko (65 536 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> mg_seed_noindex (1)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.484Z</td><td>—</td><td>64.00 Ko (65 536 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>mg_seed_orders</strong><div class="muted">collection</div></td><td>20 000</td><td>2.05 Mo (2 148 890 o)</td><td>616.00 Ko (630 784 o)</td><td>4<div class="muted">1008.00 Ko (1 032 192 o)</div></td><td>210</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de mg_seed_orders (4)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:26.508Z</td><td>—</td><td>508.00 Ko (520 192 o)</td></tr>
-<tr><td><code>ix_seed_cust</code></td><td><code>{&quot;cust&quot;: 1}</code></td><td>1</td><td>240</td><td>2026-12-12T21:33:27.034Z</td><td>—</td><td>220.00 Ko (225 280 o)</td></tr>
-<tr><td><code>ix_seed_never_used</code></td><td><code>{&quot;never_field&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:32.277Z</td><td>—</td><td>88.00 Ko (90 112 o)</td></tr>
-<tr><td><code>ix_seed_status_amount</code></td><td><code>{&quot;amount&quot;: 1, &quot;status&quot;: 1}</code></td><td>2</td><td>240</td><td>2026-12-12T21:33:27.137Z</td><td>—</td><td>192.00 Ko (196 608 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> mg_seed_orders (4)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:26.508Z</td><td>—</td><td>508.00 Ko (520 192 o)</td></tr>
+<tr><td><code>ix_seed_cust</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;cust&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;cust&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>240</td><td>2026-12-12T21:33:27.034Z</td><td>—</td><td>220.00 Ko (225 280 o)</td></tr>
+<tr><td><code>ix_seed_never_used</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;never_field&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;never_field&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:32.277Z</td><td>—</td><td>88.00 Ko (90 112 o)</td></tr>
+<tr><td><code>ix_seed_status_amount</code></td><td><div class="query-wrapper"><div class="query-content"><code>{&quot;amount&quot;: 1, &quot;status&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;amount&amp;quot;: 1, &amp;quot;status&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>2</td><td>240</td><td>2026-12-12T21:33:27.137Z</td><td>—</td><td>192.00 Ko (196 608 o)</td></tr>
 </tbody></table>
 </details></td></tr>
-<tr><td><strong>mg_seed_redundant</strong><div class="muted">collection</div></td><td>1 000</td><td>35.16 Ko (36 000 o)</td><td>32.00 Ko (32 768 o)</td><td>3<div class="muted">88.00 Ko (90 112 o)</div></td><td>0</td><td>—</td><td>ix_seed_a → ix_seed_a_b</td></tr>
+<tr><td><strong>mg_seed_redundant</strong><div class="muted">collection</div></td><td>1 000</td><td>35.16 Ko (36 000 o)</td><td>32.00 Ko (32 768 o)</td><td>3<div class="muted">88.00 Ko (90 112 o)</div></td><td>0</td><td>—</td><td><div class="query-wrapper"><div class="query-content no-clamp">ix_seed_a → ix_seed_a_b</div><button type="button" class="copy-btn" data-copy="ix_seed_a → ix_seed_a_b" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de mg_seed_redundant (3)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.237Z</td><td>—</td><td>40.00 Ko (40 960 o)</td></tr>
-<tr><td><code>ix_seed_a</code></td><td><code>{&quot;a&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.268Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
-<tr><td><code>ix_seed_a_b</code></td><td><code>{&quot;a&quot;: 1, &quot;b&quot;: 1}</code></td><td>2</td><td>0</td><td>2026-12-12T21:33:27.310Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> mg_seed_redundant (3)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.237Z</td><td>—</td><td>40.00 Ko (40 960 o)</td></tr>
+<tr><td><code>ix_seed_a</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;a&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;a&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.268Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
+<tr><td><code>ix_seed_a_b</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;a&quot;: 1, &quot;b&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;a&amp;quot;: 1, &amp;quot;b&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>2</td><td>0</td><td>2026-12-12T21:33:27.310Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>mg_seed_ttl</strong><div class="muted">collection</div></td><td>30</td><td>2.16 Ko (2 210 o)</td><td>24.00 Ko (24 576 o)</td><td>3<div class="muted">104.00 Ko (106 496 o)</div></td><td>0</td><td>ix_seed_ttl_bad=31536000s, ix_seed_ttl_ok=2592000s</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de mg_seed_ttl (3)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.373Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
-<tr><td><code>ix_seed_ttl_bad</code></td><td><code>{&quot;not_a_date&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.391Z</td><td>31 536 000</td><td>40.00 Ko (40 960 o)</td></tr>
-<tr><td><code>ix_seed_ttl_ok</code></td><td><code>{&quot;ts&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.433Z</td><td>2 592 000</td><td>40.00 Ko (40 960 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> mg_seed_ttl (3)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.373Z</td><td>—</td><td>24.00 Ko (24 576 o)</td></tr>
+<tr><td><code>ix_seed_ttl_bad</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;not_a_date&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;not_a_date&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.391Z</td><td>31 536 000</td><td>40.00 Ko (40 960 o)</td></tr>
+<tr><td><code>ix_seed_ttl_ok</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;ts&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;ts&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.433Z</td><td>2 592 000</td><td>40.00 Ko (40 960 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 <tr><td><strong>mg_seed_wide</strong><div class="muted">collection</div></td><td>1 000</td><td>116.98 Ko (119 790 o)</td><td>44.00 Ko (45 056 o)</td><td>2<div class="muted">92.00 Ko (94 208 o)</div></td><td>0</td><td>—</td><td>—</td></tr>
 <tr class="detail-row"><td colspan="8">
-<details><summary>Index de mg_seed_wide (2)</summary>
-<table class="grid inner"><thead><tr><th>Index</th><th>Clé</th><th>Champs</th><th>$indexStats ops</th><th>Depuis</th><th>TTL</th><th>Taille</th></tr></thead><tbody>
-<tr><td><code>_id_</code></td><td><code>{&quot;_id&quot;: 1}</code></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.544Z</td><td>—</td><td>40.00 Ko (40 960 o)</td></tr>
-<tr><td><code>ix_seed_wide_bad</code></td><td><code>{&quot;amount&quot;: 1, &quot;created_at&quot;: 1, &quot;cust&quot;: 1, &quot;payload_prefix&quot;: 1, &quot;region&quot;: 1, &quot;status&quot;: 1}</code></td><td>6</td><td>0</td><td>2026-12-12T21:33:27.580Z</td><td>—</td><td>52.00 Ko (53 248 o)</td></tr>
+<details><summary><span data-i18n="indexes_of">Index de</span> mg_seed_wide (2)</summary>
+<table class="grid inner"><thead><tr><th data-i18n="th_index">Index</th><th data-i18n="th_key">Clé</th><th data-i18n="th_fields">Champs</th><th data-i18n="th_ops">$indexStats ops</th><th data-i18n="th_since">Depuis</th><th data-i18n="th_ttl">TTL</th><th data-i18n="th_size">Taille</th></tr></thead><tbody>
+<tr><td><code>_id_</code></td><td><div class="query-wrapper"><div class="query-content no-clamp"><code>{&quot;_id&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;_id&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>1</td><td>0</td><td>2026-12-12T21:33:27.544Z</td><td>—</td><td>40.00 Ko (40 960 o)</td></tr>
+<tr><td><code>ix_seed_wide_bad</code></td><td><div class="query-wrapper"><div class="query-content"><code>{&quot;amount&quot;: 1, &quot;created_at&quot;: 1, &quot;cust&quot;: 1, &quot;payload_prefix&quot;: 1, &quot;region&quot;: 1, &quot;status&quot;: 1}</code></div><button type="button" class="copy-btn" data-copy="{&amp;quot;amount&amp;quot;: 1, &amp;quot;created_at&amp;quot;: 1, &amp;quot;cust&amp;quot;: 1, &amp;quot;payload_prefix&amp;quot;: 1, &amp;quot;region&amp;quot;: 1, &amp;quot;status&amp;quot;: 1}" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>6</td><td>0</td><td>2026-12-12T21:33:27.580Z</td><td>—</td><td>52.00 Ko (53 248 o)</td></tr>
 </tbody></table>
 </details></td></tr>
 </tbody></table>
 </section>
 <section id="replication" class="card">
-<h2>Réplication</h2>
+<h2 data-i18n="h2_replication">Réplication</h2>
 <div class="metrics compact">
-<div class="metric"><span>Membres</span><strong>3</strong></div>
-<div class="metric"><span>Primaire</span><strong>mongo1:27017</strong></div>
-<div class="metric"><span>Lag max</span><strong>0 s</strong></div>
+<div class="metric"><span data-i18n="metric_members">Membres</span><strong>3</strong></div>
+<div class="metric"><span data-i18n="metric_primary">Primaire</span><strong>mongo1:27017</strong></div>
+<div class="metric"><span data-i18n="metric_max_lag">Lag max</span><strong>0 s</strong></div>
 </div>
-<h3>Membres</h3>
-<table class="grid"><thead><tr><th>Membre</th><th>État</th><th>Santé</th><th>optimeDate</th><th>Source</th></tr></thead><tbody>
+<h3 data-i18n="h3_members">Membres</h3>
+<table class="grid"><thead><tr><th data-i18n="th_member">Membre</th><th data-i18n="th_state">État</th><th data-i18n="th_health">Santé</th><th data-i18n="th_optime">optimeDate</th><th data-i18n="th_source">Source</th></tr></thead><tbody>
 <tr><td><code>mongo1:27017</code></td><td>PRIMARY</td><td>1</td><td>2026-12-12T21:35:34.000Z</td><td>—</td></tr>
 <tr><td><code>mongo2:27017</code></td><td>SECONDARY</td><td>1</td><td>2026-12-12T21:35:34.000Z</td><td>mongo1:27017</td></tr>
 <tr><td><code>mongo3:27017</code></td><td>SECONDARY</td><td>1</td><td>2026-12-12T21:35:34.000Z</td><td>mongo1:27017</td></tr>
 </tbody></table>
-<h3>Oplog et write concern</h3>
+<h3 data-i18n="h3_oplog">Oplog et write concern</h3>
 <table class="grid"><tbody>
-<tr><th>Oplog</th><td>présent — 990 Mo, 0.04 h (fenêtre trop courte)</td></tr>
-<tr><th>Write concern par défaut</th><td><code>{&quot;w&quot;: 1, &quot;wtimeout&quot;: 0}</code> — majoritaire=False</td></tr>
+<tr><th data-i18n="oplog_label">Oplog</th><td><span data-i18n="oplog_present">présent</span> — 990 Mo, 0.04 h <span data-i18n="oplog_too_short">fenêtre trop courte</span></td></tr>
+<tr><th data-i18n="wc_label">Write concern par défaut</th><td><code>{&quot;w&quot;: 1, &quot;wtimeout&quot;: 0}</code> — <span data-i18n="wc_majority">majoritaire</span>=False</td></tr>
 </tbody></table>
 </section>
 <section id="profilage" class="card">
-<h2>Digest de profilage</h2>
-<p class="note">Formes déjà hachées par le collecteur ; les compteurs sont des moyennes par forme de requête.</p>
-<table class="grid"><thead><tr><th>Op</th><th>Namespace</th><th>Forme (hash)</th><th>Count</th><th>Docs examinés</th><th>Retournés</th><th>Ratio</th><th>ms</th></tr></thead><tbody>
-<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_noindex</code></td><td><code class="hash">f615ff5a992fcdae068688107480cc2791a1d8332b2f23a5f044236b634c1582</code></td><td>120</td><td>2 000</td><td>40</td><td>50.00</td><td>0.29</td></tr>
-<tr><td>getmore</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><code class="hash">532f1962da278c1ab698e5005c93352cff4a562e107da75317d4ccfdfa911664</code></td><td>150</td><td>18 994</td><td>1 899</td><td>10.00</td><td>9.51</td></tr>
-<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><code class="hash">65e9213e3a94cc137c81d0e48431cfd0786e84beed576d8623aaabbd968ddcfc</code></td><td>240</td><td>20</td><td>20</td><td>1.00</td><td>0.05</td></tr>
-<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><code class="hash">80fd83a6d47ab2e8c8b497992a5eefacf7e5a8b97fb27daf9a55af560c445452</code></td><td>150</td><td>1 005</td><td>101</td><td>9.95</td><td>0.17</td></tr>
-<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><code class="hash">f3ed909c013d80d3d5c7f1614a76dda4699f3287768518936a0f536915ea2a15</code></td><td>60</td><td>20 000</td><td>1</td><td>20000.00</td><td>8.75</td></tr>
-<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><code class="hash">fa556e742e0c9f8ff93e81051ff3b8c552973d89429d39ae28ab6f613103673e</code></td><td>240</td><td>1</td><td>1</td><td>1.00</td><td>0.01</td></tr>
+<h2 data-i18n="h2_profiling">Digest de profilage</h2>
+<p class="note" data-i18n="profiling_note">Formes déjà hachées par le collecteur ; les compteurs sont des moyennes par forme de requête.</p>
+<table class="grid"><thead><tr><th data-i18n="th_op">Op</th><th data-i18n="th_namespace">Namespace</th><th data-i18n="th_shape">Forme (hash)</th><th data-i18n="th_count">Count</th><th data-i18n="th_docs_examined">Docs examinés</th><th data-i18n="th_returned">Retournés</th><th data-i18n="th_ratio">Ratio</th><th data-i18n="th_ms">ms</th></tr></thead><tbody>
+<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_noindex</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">f615ff5a992fcdae068688107480cc2791a1d8332b2f23a5f044236b634c1582</code></div><button type="button" class="copy-btn" data-copy="f615ff5a992fcdae068688107480cc2791a1d8332b2f23a5f044236b634c1582" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>120</td><td>2 000</td><td>40</td><td>50.00</td><td>0.29</td></tr>
+<tr><td>getmore</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">532f1962da278c1ab698e5005c93352cff4a562e107da75317d4ccfdfa911664</code></div><button type="button" class="copy-btn" data-copy="532f1962da278c1ab698e5005c93352cff4a562e107da75317d4ccfdfa911664" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>150</td><td>18 994</td><td>1 899</td><td>10.00</td><td>9.51</td></tr>
+<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">65e9213e3a94cc137c81d0e48431cfd0786e84beed576d8623aaabbd968ddcfc</code></div><button type="button" class="copy-btn" data-copy="65e9213e3a94cc137c81d0e48431cfd0786e84beed576d8623aaabbd968ddcfc" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>240</td><td>20</td><td>20</td><td>1.00</td><td>0.05</td></tr>
+<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">80fd83a6d47ab2e8c8b497992a5eefacf7e5a8b97fb27daf9a55af560c445452</code></div><button type="button" class="copy-btn" data-copy="80fd83a6d47ab2e8c8b497992a5eefacf7e5a8b97fb27daf9a55af560c445452" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>150</td><td>1 005</td><td>101</td><td>9.95</td><td>0.17</td></tr>
+<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">f3ed909c013d80d3d5c7f1614a76dda4699f3287768518936a0f536915ea2a15</code></div><button type="button" class="copy-btn" data-copy="f3ed909c013d80d3d5c7f1614a76dda4699f3287768518936a0f536915ea2a15" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>60</td><td>20 000</td><td>1</td><td>20000.00</td><td>8.75</td></tr>
+<tr><td>query</td><td><code>blitz_bad_mongo.mg_seed_orders</code></td><td><div class="query-wrapper"><div class="query-content"><code class="hash">fa556e742e0c9f8ff93e81051ff3b8c552973d89429d39ae28ab6f613103673e</code></div><button type="button" class="copy-btn" data-copy="fa556e742e0c9f8ff93e81051ff3b8c552973d89429d39ae28ab6f613103673e" title="Copier dans le presse-papiers" aria-label="Copier dans le presse-papiers"><svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></button></div></td><td>240</td><td>1</td><td>1</td><td>1.00</td><td>0.01</td></tr>
 </tbody></table>
 </section>
 <section id="limites" class="card">
-<h2>Limites du rapport</h2>
+<h2 data-i18n="h2_limits">Limites du rapport</h2>
 <ul>
 <li>Analyse strictement hors-ligne : aucune commande serveur n&#x27;est rejouée, le rapport reflète le bundle fourni.</li>
 <li>Les compteurs $indexStats sont par nœud et remis à zéro au redémarrage du mongod ; la fenêtre minimale avant conclusion est de 120 secondes.</li>
@@ -286,8 +339,156 @@ li{margin:5px 0}
 </section>
 </main>
 <footer class="foot">
-<p>mgBlitzAudit Engine v1.0.0 — document confidentiel, diffusion restreinte.</p>
-<p>Rapport généré hors-ligne à partir du bundle vérifié ; aucune connexion réseau, aucun rejeu serveur.</p>
+<p>mgBlitzAudit Engine v1.0.0 — <span data-i18n="foot_confidential">document confidentiel, diffusion restreinte.</span></p>
+<p data-i18n="foot_offline">Rapport généré hors-ligne à partir du bundle vérifié ; aucune connexion réseau, aucun rejeu serveur.</p>
+<p class="timestamp"><span data-i18n="timestamp_prefix">Généré le :</span> 2026-12-15T10:42:49Z</p>
 </footer>
+<button type="button" id="backToTop" onclick="scrollToTop()" title="Retour en haut" aria-label="Retour en haut"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+<script>
+
+const translations = {"en": {"aria_language": "Switch FR/EN language", "aria_queries": "Collapse or expand all queries", "aria_theme": "Toggle dark/light theme", "axis_performance": "Performance", "axis_security": "Security", "axis_sharding": "Sharding", "axis_stability": "Stability", "back_to_top": "Back to top", "badge_fail": "FAIL · not detected", "badge_na": "NA · not applicable", "badge_pass": "PASS · confirmed finding", "copy_aria": "Copy to clipboard", "ctrl_PERF-M01_rec": "Drop the unused index or confirm its usage over a sufficiently long $indexStats window.", "ctrl_PERF-M01_title": "Index never used", "ctrl_PERF-M02_rec": "Drop the index whose key is a strict prefix of another index.", "ctrl_PERF-M02_title": "Redundant index", "ctrl_PERF-M03_rec": "Create a covering index for the filters or rewrite the query to avoid the collection scan.", "ctrl_PERF-M03_title": "Collection scanned without an index", "ctrl_PERF-M04_rec": "Add or adjust the index, revisit selectivity and query shape.", "ctrl_PERF-M04_title": "High examined-to-returned document ratio", "ctrl_PERF-M05_rec": "Fix expireAfterSeconds and the date field, or drop the inoperative TTL index.", "ctrl_PERF-M05_title": "Misconfigured TTL index", "ctrl_PERF-M06_rec": "Increase cacheSizeGB or reduce the working set to bring usage below 80%.", "ctrl_PERF-M06_title": "WiredTiger cache saturated", "ctrl_PERF-M07_rec": "Extend the oplog to at least 24 h of retention or 1024 MB.", "ctrl_PERF-M07_title": "Oplog window too short", "ctrl_PERF-M08_rec": "Reduce the number of fields and order keys by real selectivity.", "ctrl_PERF-M08_title": "Very wide index", "ctrl_PERF-M09_rec": "Create a secondary index suited to the collection's access patterns.", "ctrl_PERF-M09_title": "Collection without a secondary index", "ctrl_SEC-M01_rec": "Enable authorization with a keyfile or SCRAM and forbid anonymous access.", "ctrl_SEC-M01_title": "Authentication disabled", "ctrl_SEC-M02_rec": "Apply least privilege: reduce root, clusterAdmin and AnyDatabase roles.", "ctrl_SEC-M02_title": "Over-privileged user", "ctrl_SEC-M03_rec": "Enable TLS with valid certificates and disable plaintext connections.", "ctrl_SEC-M03_title": "TLS disabled", "ctrl_SHARD-M01_rec": "Analyse the jumbo chunks, reduce key size and plan the required splits.", "ctrl_SHARD-M01_title": "Jumbo chunks present", "ctrl_SHARD-M02_rec": "Use a compound or hashed key to guarantee uniqueness and even distribution.", "ctrl_SHARD-M02_title": "Weak shard key", "ctrl_SHARD-M03_rec": "Rebalance the chunks or revisit the shard key to avoid hotspots.", "ctrl_SHARD-M03_title": "Unbalanced chunks", "ctrl_SHARD-M04_rec": "Re-enable the balancer or plan a controlled rebalance.", "ctrl_SHARD-M04_title": "Balancer inactive with unbalanced chunks", "ctrl_STAB-M01_rec": "Stop the profiler after collection and remove the diagnostic entries.", "ctrl_STAB-M01_title": "Profiling not reset", "ctrl_STAB-M02_rec": "Monitor lag, check network, I/O and oplog capacity.", "ctrl_STAB-M02_title": "Secondary lagging behind", "ctrl_STAB-M03_rec": "Set defaultWriteConcern w=majority for cluster writes.", "ctrl_STAB-M03_title": "Majority write concern missing", "db_prefix": "Database", "eyebrow": "mgBlitzAudit · offline analysis", "foot_confidential": "confidential document, restricted distribution.", "foot_offline": "Report generated offline from the verified bundle; no network connection, no server replay.", "h2_databases": "Indexes and collections per database", "h2_findings": "Findings by axis", "h2_limits": "Report limits", "h2_profiling": "Profiling digest", "h2_replication": "Replication", "h2_sharding": "Sharding", "h2_summary": "Summary", "h3_distribution": "Chunk distribution", "h3_members": "Members", "h3_oplog": "Oplog and write concern", "h3_shard_keys": "Shard keys", "h3_shards": "Shards", "h4_na": "Not applicable — reasons", "hero_collected": "Collected", "hero_fingerprint": "Bundle fingerprint", "hero_generated": "Report generated", "hero_integrity": "Integrity", "indexes_of": "Indexes of", "integrity_files_suffix": "files", "integrity_verified": "verified", "lang_toggle": "FR", "metric_balancer": "Balancer", "metric_collections": "Collections", "metric_data": "Data", "metric_documents": "Documents", "metric_fail": "Not detected (FAIL)", "metric_in_scope": "In-scope controls", "metric_index_size": "Index size", "metric_indexes": "Indexes", "metric_jumbo": "Jumbo chunks", "metric_max_lag": "Max lag", "metric_members": "Members", "metric_na": "Not applicable (NA)", "metric_oos": "Out of scope", "metric_pass": "Confirmed findings (PASS)", "metric_primary": "Primary", "metric_shards": "Shards", "metric_total_size": "Total size", "nav_bases": "Indexes and collections", "nav_findings": "Findings by axis", "nav_limits": "Limits", "nav_profiling": "Profiling digest", "nav_replication": "Replication", "nav_sharding": "Sharding", "nav_synthese": "Summary", "nav_title": "Quick navigation:", "no_catalog": "No readable catalog or statistics file in the bundle.", "no_collections": "No readable collection for this database.", "no_distribution": "Chunk distribution not provided by this sharded bundle.", "no_findings_axis": "No confirmed or undetected finding on this axis in scope.", "no_index": "No readable index.", "no_sharded_coll": "No readable user-sharded collection.", "oplog_absent": "absent", "oplog_label": "Oplog", "oplog_not_provided": "not provided by the bundle", "oplog_present": "present", "oplog_too_short": "window too short", "page_title": "mgBlitzAudit — MongoDB Audit Report", "profiling_note": "Shapes already hashed by the collector; counters are averages per query shape.", "queries_toggle": "SHORT / LONG", "report_title": "MongoDB Audit Report", "scope_in": "in scope", "scope_out": "out of topology", "score_none": "no applicable control", "sharding_unavailable": "Sharding section unavailable:", "standalone_note": "Standalone topology: no replication to analyse in this bundle.", "subtitle_no_set": "no set name", "subtitle_topology": "Topology", "summary_legend": "Statuses: <strong>PASS<\/strong> = confirmed finding or anti-pattern; <strong>FAIL<\/strong> = control not triggered (finding not detected); <strong>NA<\/strong> = not applicable with a reason. Out-of-topology controls are not counted.", "summary_note": "The risk score is the percentage of applicable controls confirmed (PASS / (PASS + FAIL)), from 0 to 100; a high score signals a confirmed exposure. NA are excluded.", "th_axis": "Axis", "th_by_shard": "Per shard", "th_chunks": "Chunks", "th_collection": "Collection", "th_count": "Count", "th_data": "Data", "th_docs_examined": "Docs examined", "th_documents": "Documents", "th_evidence": "Measured evidence", "th_fail": "FAIL", "th_fields": "Fields", "th_health": "Health", "th_host": "Host", "th_id": "ID", "th_in_scope": "In scope", "th_index": "Index", "th_index_count": "Indexes", "th_jumbo": "Jumbo", "th_key": "Key", "th_member": "Member", "th_ms": "ms", "th_na": "NA", "th_na_reason": "Measured reason", "th_namespace": "Namespace", "th_no_balance": "No balance", "th_oos": "Out of scope", "th_op": "Op", "th_ops": "$indexStats ops", "th_optime": "optimeDate", "th_pass": "PASS", "th_ratio": "Ratio", "th_recommendation": "Recommendation", "th_redundancies": "Redundancies", "th_returned": "Returned", "th_scans": "Scans", "th_scope": "Scope", "th_score": "Risk score", "th_severity": "Severity", "th_shape": "Shape (hash)", "th_since": "Since", "th_size": "Size", "th_source": "Source", "th_state": "State", "th_status": "Status", "th_storage": "Storage", "th_title": "Title", "th_total": "Total", "th_ttl": "TTL", "th_unique": "Unique", "theme_dark_label": "Light Mode", "theme_light_label": "Dark Mode", "timestamp_prefix": "Generated on:", "wc_label": "Default write concern", "wc_majority": "majority"}, "fr": {"aria_language": "Basculer la langue FR/EN", "aria_queries": "Replier ou déplier toutes les requêtes", "aria_theme": "Basculer le thème sombre/clair", "axis_performance": "Performance", "axis_security": "Sécurité", "axis_sharding": "Sharding", "axis_stability": "Stabilité", "back_to_top": "Retour en haut", "badge_fail": "FAIL · non détecté", "badge_na": "NA · non applicable", "badge_pass": "PASS · finding confirmé", "copy_aria": "Copier dans le presse-papiers", "ctrl_PERF-M01_rec": "Supprimer l'index inutilisé ou confirmer son usage sur une fenêtre $indexStats suffisante.", "ctrl_PERF-M01_title": "Index jamais utilisé", "ctrl_PERF-M02_rec": "Supprimer l'index dont la clé est le préfixe strict d'un autre index.", "ctrl_PERF-M02_title": "Index redondant", "ctrl_PERF-M03_rec": "Créer un index couvrant les filtres ou réécrire la requête pour éviter le collection scan.", "ctrl_PERF-M03_title": "Collection scannée sans index", "ctrl_PERF-M04_rec": "Ajouter ou adapter l'index, revoir la sélectivité et la forme des requêtes.", "ctrl_PERF-M04_title": "Ratio documents examinés / retournés élevé", "ctrl_PERF-M05_rec": "Corriger expireAfterSeconds et le champ date, ou supprimer l'index TTL inopérant.", "ctrl_PERF-M05_title": "Index TTL mal configuré", "ctrl_PERF-M06_rec": "Augmenter cacheSizeGB ou réduire le working set pour ramener l'occupation sous 80 %.", "ctrl_PERF-M06_title": "Cache WiredTiger saturé", "ctrl_PERF-M07_rec": "Étendre l'oplog à au moins 24 h de rétention ou 1024 Mo.", "ctrl_PERF-M07_title": "Fenêtre d'oplog trop courte", "ctrl_PERF-M08_rec": "Réduire le nombre de champs et ordonner les clés selon la sélectivité réelle.", "ctrl_PERF-M08_title": "Index très large", "ctrl_PERF-M09_rec": "Créer un index secondaire adapté aux accès de la collection.", "ctrl_PERF-M09_title": "Collection sans index secondaire", "ctrl_SEC-M01_rec": "Activer authorization avec keyfile ou SCRAM et interdire les accès anonymes.", "ctrl_SEC-M01_title": "Authentification désactivée", "ctrl_SEC-M02_rec": "Appliquer le moindre privilège : réduire les rôles root, clusterAdmin et AnyDatabase.", "ctrl_SEC-M02_title": "Utilisateur trop privilégié", "ctrl_SEC-M03_rec": "Activer TLS avec des certificats valides et désactiver les connexions en clair.", "ctrl_SEC-M03_title": "TLS désactivé", "ctrl_SHARD-M01_rec": "Analyser les chunks jumbo, réduire la taille des clés et planifier les splits nécessaires.", "ctrl_SHARD-M01_title": "Chunks jumbo présents", "ctrl_SHARD-M02_rec": "Utiliser une clé composée ou hashed pour garantir l'unicité et une distribution homogène.", "ctrl_SHARD-M02_title": "Clé de shard faible", "ctrl_SHARD-M03_rec": "Rééquilibrer les chunks ou revoir la clé de shard pour éviter les points chauds.", "ctrl_SHARD-M03_title": "Chunks déséquilibrés", "ctrl_SHARD-M04_rec": "Réactiver le balancer ou planifier un rééquilibrage contrôlé.", "ctrl_SHARD-M04_title": "Balancer inactif avec chunks déséquilibrés", "ctrl_STAB-M01_rec": "Arrêter le profiler après la collecte et supprimer les entrées de diagnostic.", "ctrl_STAB-M01_title": "Profilage non remis à zéro", "ctrl_STAB-M02_rec": "Surveiller le lag, vérifier réseau, I/O et la capacité de l'oplog.", "ctrl_STAB-M02_title": "Secondaire en retard", "ctrl_STAB-M03_rec": "Définir defaultWriteConcern w=majority pour les écritures du cluster.", "ctrl_STAB-M03_title": "Write concern majoritaire absent", "db_prefix": "Base", "eyebrow": "mgBlitzAudit · analyse hors-ligne", "foot_confidential": "document confidentiel, diffusion restreinte.", "foot_offline": "Rapport généré hors-ligne à partir du bundle vérifié ; aucune connexion réseau, aucun rejeu serveur.", "h2_databases": "Index et collections par base", "h2_findings": "Findings par axe", "h2_limits": "Limites du rapport", "h2_profiling": "Digest de profilage", "h2_replication": "Réplication", "h2_sharding": "Sharding", "h2_summary": "Synthèse", "h3_distribution": "Distribution des chunks", "h3_members": "Membres", "h3_oplog": "Oplog et write concern", "h3_shard_keys": "Clés de shard", "h3_shards": "Shards", "h4_na": "Non applicables — motivations", "hero_collected": "Collecte", "hero_fingerprint": "Empreinte bundle", "hero_generated": "Rapport généré", "hero_integrity": "Intégrité", "indexes_of": "Index de", "integrity_files_suffix": "fichiers", "integrity_verified": "vérifié", "lang_toggle": "EN", "metric_balancer": "Balancer", "metric_collections": "Collections", "metric_data": "Données", "metric_documents": "Documents", "metric_fail": "Non détectés (FAIL)", "metric_in_scope": "Contrôles dans le périmètre", "metric_index_size": "Taille index", "metric_indexes": "Index", "metric_jumbo": "Chunks jumbo", "metric_max_lag": "Lag max", "metric_members": "Membres", "metric_na": "Non applicables (NA)", "metric_oos": "Hors périmètre", "metric_pass": "Findings confirmés (PASS)", "metric_primary": "Primaire", "metric_shards": "Shards", "metric_total_size": "Taille totale", "nav_bases": "Index et collections", "nav_findings": "Findings par axe", "nav_limits": "Limites", "nav_profiling": "Digest de profilage", "nav_replication": "Réplication", "nav_sharding": "Sharding", "nav_synthese": "Synthèse", "nav_title": "Navigation rapide :", "no_catalog": "Aucun fichier catalogue ou statistique lisible dans le bundle.", "no_collections": "Aucune collection lisible pour cette base.", "no_distribution": "Distribution de chunks non fournie par ce bundle shardé.", "no_findings_axis": "Aucun finding confirmé ou non détecté sur cet axe dans le périmètre.", "no_index": "Aucun index lisible.", "no_sharded_coll": "Aucune collection shardée utilisateur lisible.", "oplog_absent": "absent", "oplog_label": "Oplog", "oplog_not_provided": "non fourni par le bundle", "oplog_present": "présent", "oplog_too_short": "fenêtre trop courte", "page_title": "mgBlitzAudit — Rapport d'audit MongoDB", "profiling_note": "Formes déjà hachées par le collecteur ; les compteurs sont des moyennes par forme de requête.", "queries_toggle": "COURT / LONG", "report_title": "Rapport d'audit MongoDB", "scope_in": "dans le périmètre", "scope_out": "hors topologie", "score_none": "aucun contrôle applicable", "sharding_unavailable": "Volet sharding indisponible :", "standalone_note": "Topologie standalone : pas de réplication à analyser dans ce bundle.", "subtitle_no_set": "sans nom de set", "subtitle_topology": "Topologie", "summary_legend": "Statuts : <strong>PASS<\/strong> = finding ou anti-pattern confirmé ; <strong>FAIL<\/strong> = contrôle non déclenché (finding non détecté) ; <strong>NA<\/strong> = non applicable avec motivation. Les contrôles hors topologie ne sont pas comptés.", "summary_note": "Le score de risque est le pourcentage de contrôles applicables confirmés (PASS / (PASS + FAIL)), de 0 à 100 ; un score élevé signale une exposition confirmée. Les NA sont exclus.", "th_axis": "Axe", "th_by_shard": "Par shard", "th_chunks": "Chunks", "th_collection": "Collection", "th_count": "Count", "th_data": "Données", "th_docs_examined": "Docs examinés", "th_documents": "Documents", "th_evidence": "Preuve mesurée", "th_fail": "FAIL", "th_fields": "Champs", "th_health": "Santé", "th_host": "Hôte", "th_id": "ID", "th_in_scope": "Dans le périmètre", "th_index": "Index", "th_index_count": "Index", "th_jumbo": "Jumbo", "th_key": "Clé", "th_member": "Membre", "th_ms": "ms", "th_na": "NA", "th_na_reason": "Motivation mesurée", "th_namespace": "Namespace", "th_no_balance": "No balance", "th_oos": "Hors périmètre", "th_op": "Op", "th_ops": "$indexStats ops", "th_optime": "optimeDate", "th_pass": "PASS", "th_ratio": "Ratio", "th_recommendation": "Recommandation", "th_redundancies": "Redondances", "th_returned": "Retournés", "th_scans": "Scans", "th_scope": "Portée", "th_score": "Score de risque", "th_severity": "Gravité", "th_shape": "Forme (hash)", "th_since": "Depuis", "th_size": "Taille", "th_source": "Source", "th_state": "État", "th_status": "Statut", "th_storage": "Stockage", "th_title": "Titre", "th_total": "Total", "th_ttl": "TTL", "th_unique": "Unique", "theme_dark_label": "Mode clair", "theme_light_label": "Mode sombre", "timestamp_prefix": "Généré le :", "wc_label": "Write concern par défaut", "wc_majority": "majoritaire"}};
+const themeIcons = {"dark": "<svg class=\"icon\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"5\"><\/circle><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"3\"><\/line><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"23\"><\/line><line x1=\"4.22\" y1=\"4.22\" x2=\"5.64\" y2=\"5.64\"><\/line><line x1=\"18.36\" y1=\"18.36\" x2=\"19.78\" y2=\"19.78\"><\/line><line x1=\"1\" y1=\"12\" x2=\"3\" y2=\"12\"><\/line><line x1=\"21\" y1=\"12\" x2=\"23\" y2=\"12\"><\/line><line x1=\"4.22\" y1=\"19.78\" x2=\"5.64\" y2=\"18.36\"><\/line><line x1=\"18.36\" y1=\"5.64\" x2=\"19.78\" y2=\"4.22\"><\/line><\/svg>", "light": "<svg class=\"icon\" viewBox=\"0 0 24 24\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"><\/path><\/svg>"};
+const THEME_DARK_LABEL = "Mode clair";
+const THEME_LIGHT_LABEL = "Mode sombre";
+let currentLang = "fr";
+
+function escHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function toggleQueries() {
+  var anyExpanded = !!document.querySelector('.query-content.expanded');
+  document.querySelectorAll('.query-content').forEach(function(el) {
+    if (anyExpanded) el.classList.remove('expanded');
+    else el.classList.add('expanded');
+  });
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === "fr" ? "en" : "fr";
+  var langText = document.getElementById("lang-text");
+  if (langText) langText.innerText = currentLang === "fr" ? "EN" : "FR";
+  updateUI();
+}
+
+function updateUI() {
+  var dict = translations[currentLang] || {};
+  document.querySelectorAll("[data-i18n]").forEach(function(el) {
+    var key = el.getAttribute("data-i18n");
+    if (!dict[key]) return;
+    // Les badges portent un libellé complet par langue.
+    if (el.classList.contains("badge")) {
+      el.innerHTML = escHtml(dict[key]);
+      return;
+    }
+    el.innerHTML = dict[key];
+  });
+  // Thème : libellé dépendant de l'état clair/sombre courant et de la langue.
+  var themeText = document.getElementById("theme-text");
+  if (themeText) {
+    var isLightNow = document.body.classList.contains("light-mode");
+    if (currentLang === "fr") {
+      themeText.innerText = isLightNow ? THEME_LIGHT_LABEL : THEME_DARK_LABEL;
+    } else {
+      themeText.innerText = isLightNow ? "Dark Mode" : "Light Mode";
+    }
+  }
+}
+
+function toggleTheme() {
+  var body = document.body;
+  var icon = document.getElementById("theme-icon");
+  var text = document.getElementById("theme-text");
+  body.classList.toggle("light-mode");
+  var isLight = body.classList.contains("light-mode");
+  if (icon) icon.innerHTML = isLight ? themeIcons.light : themeIcons.dark;
+  if (text) {
+    text.innerText = isLight
+      ? (currentLang === "fr" ? "Mode sombre" : "Dark Mode")
+      : (currentLang === "fr" ? "Mode clair" : "Light Mode");
+  }
+  try {
+    localStorage.setItem("mgblitz-theme", isLight ? "light" : "dark");
+  } catch (e) {}
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function copyToClipboard(event, btn) {
+  if (event) event.stopPropagation();
+  var text = btn.getAttribute("data-copy") || "";
+  var done = function() {
+    var originalHTML = btn.innerHTML;
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" style="stroke: white;">'
+      + '<path d="M20 6L9 17l-5-5"></path></svg>';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = originalHTML;
+    }, 2000);
+  };
+  var fallback = function() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+window.onscroll = function() {
+  var btn = document.getElementById("backToTop");
+  if (!btn) return;
+  var scrollPos = window.pageYOffset
+    || document.documentElement.scrollTop
+    || document.body.scrollTop || 0;
+  btn.style.display = scrollPos > 500 ? "flex" : "none";
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Restaure le thème mémorisé (repli silencieux si localStorage indisponible).
+  try {
+    if (localStorage.getItem("mgblitz-theme") === "light") {
+      document.body.classList.add("light-mode");
+      var icon = document.getElementById("theme-icon");
+      if (icon) icon.innerHTML = themeIcons.light;
+    }
+  } catch (e) {}
+
+  // Câble les blocs copiables (clic sur le bouton = copie, sans repli).
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(event) {
+      copyToClipboard(event, btn);
+    });
+  });
+  // Clic sur le bloc repliable = dépliage / repliage.
+  document.querySelectorAll(".query-content").forEach(function(content) {
+    content.addEventListener("click", function() {
+      if (content.classList.contains("no-clamp")) return;
+      content.classList.toggle("expanded");
+    });
+  });
+  updateUI();
+});
+
+</script>
 </body>
 </html>
