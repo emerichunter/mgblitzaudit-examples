@@ -1,0 +1,986 @@
+{
+  "bundle": {
+    "fingerprint_sha256": "33eec68179e6fefddd53d367e4d6956174d3ec92a90cfce50aaa6d06b6e2d8c0",
+    "generated_at": "2026-12-12T21:35:49Z",
+    "integrity": "verified",
+    "mgblitz_version": "1.0",
+    "path": "/root/work/mgblitz/examples/bundle",
+    "verified_files": 9
+  },
+  "databases": [
+    {
+      "collections": [
+        {
+          "_error": null,
+          "avg_obj_size": 85,
+          "collection_scans": 1,
+          "count": 2,
+          "index_count": 1,
+          "index_size_bytes": 20480,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:14.818Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 20480,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "system.keys",
+          "redundant_indexes": [],
+          "size_bytes": 170,
+          "storage_size_bytes": 20480,
+          "total_size_bytes": 40960,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 558,
+          "collection_scans": 0,
+          "count": 1,
+          "index_count": 2,
+          "index_size_bytes": 40960,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:25.560Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 20480,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 5,
+              "accesses_since": "2026-12-12T21:33:25.564Z",
+              "key": {
+                "db": 1,
+                "user": 1
+              },
+              "key_fields": 2,
+              "name": "user_1_db_1",
+              "size_bytes": 20480,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": true
+            }
+          ],
+          "name": "system.users",
+          "redundant_indexes": [],
+          "size_bytes": 558,
+          "storage_size_bytes": 20480,
+          "total_size_bytes": 61440,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 52,
+          "collection_scans": 2,
+          "count": 2,
+          "index_count": 1,
+          "index_size_bytes": 36864,
+          "indexes": [
+            {
+              "accesses_ops": 6,
+              "accesses_since": "2026-12-12T21:33:03.469Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 36864,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "system.version",
+          "redundant_indexes": [],
+          "size_bytes": 104,
+          "storage_size_bytes": 36864,
+          "total_size_bytes": 73728,
+          "ttl_indexes": [],
+          "type": "collection"
+        }
+      ],
+      "name": "admin",
+      "stats": {
+        "collections": 3,
+        "data_size_bytes": 832,
+        "fs_total_bytes": 102888095744,
+        "fs_used_bytes": 94631653376,
+        "index_size_bytes": 98304,
+        "indexes": 4,
+        "objects": 5,
+        "storage_size_bytes": 77824,
+        "total_size_bytes": 176128,
+        "views": 0
+      }
+    },
+    {
+      "collections": [
+        {
+          "_error": null,
+          "avg_obj_size": 1677,
+          "collection_scans": 0,
+          "count": 1,
+          "index_count": 1,
+          "index_size_bytes": 20480,
+          "indexes": [
+            {
+              "accesses_ops": 2,
+              "accesses_since": "2026-12-12T21:33:25.371Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 20480,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "blitz_seed_meta",
+          "redundant_indexes": [],
+          "size_bytes": 1677,
+          "storage_size_bytes": 20480,
+          "total_size_bytes": 40960,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 75,
+          "collection_scans": 120,
+          "count": 2000,
+          "index_count": 1,
+          "index_size_bytes": 65536,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.484Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 65536,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "mg_seed_noindex",
+          "redundant_indexes": [],
+          "size_bytes": 151600,
+          "storage_size_bytes": 57344,
+          "total_size_bytes": 122880,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 107,
+          "collection_scans": 210,
+          "count": 20000,
+          "index_count": 4,
+          "index_size_bytes": 1032192,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:26.508Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 520192,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 240,
+              "accesses_since": "2026-12-12T21:33:27.034Z",
+              "key": {
+                "cust": 1
+              },
+              "key_fields": 1,
+              "name": "ix_seed_cust",
+              "size_bytes": 225280,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:32.277Z",
+              "key": {
+                "never_field": 1
+              },
+              "key_fields": 1,
+              "name": "ix_seed_never_used",
+              "size_bytes": 90112,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 240,
+              "accesses_since": "2026-12-12T21:33:27.137Z",
+              "key": {
+                "amount": 1,
+                "status": 1
+              },
+              "key_fields": 2,
+              "name": "ix_seed_status_amount",
+              "size_bytes": 196608,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "mg_seed_orders",
+          "redundant_indexes": [],
+          "size_bytes": 2148890,
+          "storage_size_bytes": 630784,
+          "total_size_bytes": 1662976,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 36,
+          "collection_scans": 0,
+          "count": 1000,
+          "index_count": 3,
+          "index_size_bytes": 90112,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.237Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 40960,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.268Z",
+              "key": {
+                "a": 1
+              },
+              "key_fields": 1,
+              "name": "ix_seed_a",
+              "size_bytes": 24576,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.310Z",
+              "key": {
+                "a": 1,
+                "b": 1
+              },
+              "key_fields": 2,
+              "name": "ix_seed_a_b",
+              "size_bytes": 24576,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "mg_seed_redundant",
+          "redundant_indexes": [
+            {
+              "prefix_of": "ix_seed_a_b",
+              "redundant_index": "ix_seed_a"
+            }
+          ],
+          "size_bytes": 36000,
+          "storage_size_bytes": 32768,
+          "total_size_bytes": 122880,
+          "ttl_indexes": [],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 73,
+          "collection_scans": 0,
+          "count": 30,
+          "index_count": 3,
+          "index_size_bytes": 106496,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.373Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 24576,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.391Z",
+              "key": {
+                "not_a_date": 1
+              },
+              "key_fields": 1,
+              "name": "ix_seed_ttl_bad",
+              "size_bytes": 40960,
+              "sparse": false,
+              "ttl_seconds": 31536000,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.433Z",
+              "key": {
+                "ts": 1
+              },
+              "key_fields": 1,
+              "name": "ix_seed_ttl_ok",
+              "size_bytes": 40960,
+              "sparse": false,
+              "ttl_seconds": 2592000,
+              "unique": false
+            }
+          ],
+          "name": "mg_seed_ttl",
+          "redundant_indexes": [],
+          "size_bytes": 2210,
+          "storage_size_bytes": 24576,
+          "total_size_bytes": 131072,
+          "ttl_indexes": [
+            {
+              "expire_after_seconds": 31536000,
+              "name": "ix_seed_ttl_bad"
+            },
+            {
+              "expire_after_seconds": 2592000,
+              "name": "ix_seed_ttl_ok"
+            }
+          ],
+          "type": "collection"
+        },
+        {
+          "_error": null,
+          "avg_obj_size": 119,
+          "collection_scans": 0,
+          "count": 1000,
+          "index_count": 2,
+          "index_size_bytes": 94208,
+          "indexes": [
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.544Z",
+              "key": {
+                "_id": 1
+              },
+              "key_fields": 1,
+              "name": "_id_",
+              "size_bytes": 40960,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            },
+            {
+              "accesses_ops": 0,
+              "accesses_since": "2026-12-12T21:33:27.580Z",
+              "key": {
+                "amount": 1,
+                "created_at": 1,
+                "cust": 1,
+                "payload_prefix": 1,
+                "region": 1,
+                "status": 1
+              },
+              "key_fields": 6,
+              "name": "ix_seed_wide_bad",
+              "size_bytes": 53248,
+              "sparse": false,
+              "ttl_seconds": null,
+              "unique": false
+            }
+          ],
+          "name": "mg_seed_wide",
+          "redundant_indexes": [],
+          "size_bytes": 119790,
+          "storage_size_bytes": 45056,
+          "total_size_bytes": 139264,
+          "ttl_indexes": [],
+          "type": "collection"
+        }
+      ],
+      "name": "blitz_bad_mongo",
+      "stats": {
+        "collections": 6,
+        "data_size_bytes": 2460167,
+        "fs_total_bytes": 102888095744,
+        "fs_used_bytes": 94631755776,
+        "index_size_bytes": 1409024,
+        "indexes": 14,
+        "objects": 24031,
+        "storage_size_bytes": 811008,
+        "total_size_bytes": 2220032,
+        "views": 0
+      }
+    }
+  ],
+  "engine_version": "1.0.0",
+  "findings": [
+    {
+      "axis": "performance",
+      "evidence": "mg_seed_orders.ix_seed_never_used : accesses.ops=0, since=2026-12-12T21:33:32.277000+00:00 (âge 137s >= 120s)",
+      "family": "performance",
+      "id": "PERF-M01",
+      "in_scope": true,
+      "recommendation": "Supprimer l'index inutilisé ou confirmer son usage sur une fenêtre $indexStats suffisante.",
+      "severity": "MED",
+      "status": "PASS",
+      "title": "Index jamais utilisé"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_redundant : ix_seed_a est préfixe de ix_seed_a_b",
+      "family": "performance",
+      "id": "PERF-M02",
+      "in_scope": true,
+      "recommendation": "Supprimer l'index dont la clé est le préfixe strict d'un autre index.",
+      "severity": "MED",
+      "status": "PASS",
+      "title": "Index redondant"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_orders : collectionScans.nonTailable=210",
+      "family": "performance",
+      "id": "PERF-M03",
+      "in_scope": true,
+      "recommendation": "Créer un index couvrant les filtres ou réécrire la requête pour éviter le collection scan.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Collection scannée sans index"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_orders : avgDocsExamined=20000, avgNreturned=1, ratio=20000",
+      "family": "performance",
+      "id": "PERF-M04",
+      "in_scope": true,
+      "recommendation": "Ajouter ou adapter l'index, revoir la sélectivité et la forme des requêtes.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Ratio documents examinés / retournés élevé"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_ttl.ix_seed_ttl_bad : expireAfterSeconds=31536000",
+      "family": "performance",
+      "id": "PERF-M05",
+      "in_scope": true,
+      "recommendation": "Corriger expireAfterSeconds et le champ date, ou supprimer l'index TTL inopérant.",
+      "severity": "MED",
+      "status": "PASS",
+      "title": "Index TTL mal configuré"
+    },
+    {
+      "axis": "performance",
+      "evidence": "cache non saturé sur ce jeu de test : 22741331/268435456 octets (8.5 % < 80 %)",
+      "family": "performance",
+      "id": "PERF-M06",
+      "in_scope": true,
+      "na_reason": "cache non saturé sur ce jeu de test : 22741331/268435456 octets (8.5 % < 80 %)",
+      "recommendation": "Augmenter cacheSizeGB ou réduire le working set pour ramener l'occupation sous 80 %.",
+      "severity": "HIGH",
+      "status": "NA",
+      "title": "Cache WiredTiger saturé"
+    },
+    {
+      "axis": "performance",
+      "evidence": "oplog configuré=990 Mo, fenêtre=0.04 h (< 24 h ou < 1024 Mo)",
+      "family": "performance",
+      "id": "PERF-M07",
+      "in_scope": true,
+      "recommendation": "Étendre l'oplog à au moins 24 h de rétention ou 1024 Mo.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Fenêtre d'oplog trop courte"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_wide.ix_seed_wide_bad (6 champs)",
+      "family": "performance",
+      "id": "PERF-M08",
+      "in_scope": true,
+      "recommendation": "Réduire le nombre de champs et ordonner les clés selon la sélectivité réelle.",
+      "severity": "LOW",
+      "status": "PASS",
+      "title": "Index très large"
+    },
+    {
+      "axis": "performance",
+      "evidence": "blitz_bad_mongo.mg_seed_noindex; blitz_bad_mongo.blitz_seed_meta",
+      "family": "performance",
+      "id": "PERF-M09",
+      "in_scope": true,
+      "recommendation": "Créer un index secondaire adapté aux accès de la collection.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Collection sans index secondaire"
+    },
+    {
+      "axis": "stability",
+      "evidence": "profilage à 0 : admin was=0, blitz_bad_mongo was=0",
+      "family": "stability",
+      "id": "STAB-M01",
+      "in_scope": true,
+      "recommendation": "Arrêter le profiler après la collecte et supprimer les entrées de diagnostic.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Profilage non remis à zéro"
+    },
+    {
+      "axis": "stability",
+      "evidence": "aucun retard > 60s (max 0s)",
+      "family": "stability",
+      "id": "STAB-M02",
+      "in_scope": true,
+      "na_reason": "aucun retard > 60s (max 0s)",
+      "recommendation": "Surveiller le lag, vérifier réseau, I/O et la capacité de l'oplog.",
+      "severity": "HIGH",
+      "status": "NA",
+      "title": "Secondaire en retard"
+    },
+    {
+      "axis": "stability",
+      "evidence": "defaultWriteConcern w=1 (majoritaire absent)",
+      "family": "stability",
+      "id": "STAB-M03",
+      "in_scope": true,
+      "recommendation": "Définir defaultWriteConcern w=majority pour les écritures du cluster.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Write concern majoritaire absent"
+    },
+    {
+      "axis": "security",
+      "evidence": "authorizationEnabled=false (security.authorization absent/disabled)",
+      "family": "security",
+      "id": "SEC-M01",
+      "in_scope": true,
+      "recommendation": "Activer authorization avec keyfile ou SCRAM et interdire les accès anonymes.",
+      "severity": "CRIT",
+      "status": "PASS",
+      "title": "Authentification désactivée"
+    },
+    {
+      "axis": "security",
+      "evidence": "mg_seed_overprivileged rôle large ['root']",
+      "family": "security",
+      "id": "SEC-M02",
+      "in_scope": true,
+      "recommendation": "Appliquer le moindre privilège : réduire les rôles root, clusterAdmin et AnyDatabase.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "Utilisateur trop privilégié"
+    },
+    {
+      "axis": "security",
+      "evidence": "TLS mode='not_configured', certificateKeyFile_present=False",
+      "family": "security",
+      "id": "SEC-M03",
+      "in_scope": true,
+      "recommendation": "Activer TLS avec des certificats valides et désactiver les connexions en clair.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "title": "TLS désactivé"
+    },
+    {
+      "axis": "sharding",
+      "evidence": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "family": "sharding",
+      "id": "SHARD-M01",
+      "in_scope": false,
+      "na_reason": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "recommendation": "Analyser les chunks jumbo, réduire la taille des clés et planifier les splits nécessaires.",
+      "severity": "MED",
+      "status": "NA",
+      "title": "Chunks jumbo présents"
+    },
+    {
+      "axis": "sharding",
+      "evidence": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "family": "sharding",
+      "id": "SHARD-M02",
+      "in_scope": false,
+      "na_reason": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "recommendation": "Utiliser une clé composée ou hashed pour garantir l'unicité et une distribution homogène.",
+      "severity": "MED",
+      "status": "NA",
+      "title": "Clé de shard faible"
+    },
+    {
+      "axis": "sharding",
+      "evidence": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "family": "sharding",
+      "id": "SHARD-M03",
+      "in_scope": false,
+      "na_reason": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "recommendation": "Rééquilibrer les chunks ou revoir la clé de shard pour éviter les points chauds.",
+      "severity": "MED",
+      "status": "NA",
+      "title": "Chunks déséquilibrés"
+    },
+    {
+      "axis": "sharding",
+      "evidence": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "family": "sharding",
+      "id": "SHARD-M04",
+      "in_scope": false,
+      "na_reason": "topologie non shardée — contrôle sharding hors périmètre (compté hors décompte)",
+      "recommendation": "Réactiver le balancer ou planifier un rééquilibrage contrôlé.",
+      "severity": "HIGH",
+      "status": "NA",
+      "title": "Balancer inactif avec chunks déséquilibrés"
+    }
+  ],
+  "generated_at": "2026-12-15T09:33:34Z",
+  "instance": {
+    "collected_at": "2026-12-12T21:35:49Z",
+    "databases": [
+      "admin",
+      "blitz_bad_mongo"
+    ],
+    "major_version": 8,
+    "members": [
+      {
+        "name": "mongo1:27017",
+        "state": "PRIMARY"
+      },
+      {
+        "name": "mongo2:27017",
+        "state": "SECONDARY"
+      },
+      {
+        "name": "mongo3:27017",
+        "state": "SECONDARY"
+      }
+    ],
+    "minor_version": 0,
+    "mongodb_version": "8.0.40",
+    "nodes": [
+      "mongo1:27017",
+      "mongo2:27017",
+      "mongo3:27017"
+    ],
+    "set_name": "rs0",
+    "topology": "replica_set"
+  },
+  "limits": [
+    "Analyse strictement hors-ligne : aucune commande serveur n'est rejouée, le rapport reflète le bundle fourni.",
+    "Les compteurs $indexStats sont par nœud et remis à zéro au redémarrage du mongod ; la fenêtre minimale avant conclusion est de 120 secondes.",
+    "La fenêtre d'oplog est une mesure instantanée qui varie avec le débit d'écriture ; elle ne remplace pas une supervision continue.",
+    "Seuils repris du vérificateur collect validé : cache WiredTiger 80 %, lag secondaire 60 s, TTL 90 jours, ratio docsExamined/nreturned 100 avec 1000 documents, index large 5 champs, déséquilibre de chunks > 2 et >= 30 %.",
+    "Un contrôle sans source exploitable renvoie NA motivé ; un NA n'est jamais compté comme un PASS.",
+    "Les secrets ne sont ni collectés ni recopiés ; les comptes sont décrits par rôles et types de mécanismes, jamais par hash.",
+    "Pas de couverture Atlas, Cloud Manager ou cluster managé ; le chiffrement au repos n'est concluant que si le bundle le documente.",
+    "Les contrôles SHARD-* sont hors périmètre sur cette topologie et exclus des compteurs pass/fail/NA.",
+    "sharding_snapshot.json absent du bundle."
+  ],
+  "profiling": {
+    "absent_reasons": [
+      "admin: collection blitz_seed_meta absente (seed non joué ?)"
+    ],
+    "entries": [
+      {
+        "avg_docs_examined": 2000,
+        "avg_keys_examined": 0,
+        "avg_millis": 0.29,
+        "avg_nreturned": 40,
+        "count": 120,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_noindex",
+        "op": "query",
+        "ratio_docs_per_returned": 50.0,
+        "shape_hash": "f615ff5a992fcdae068688107480cc2791a1d8332b2f23a5f044236b634c1582"
+      },
+      {
+        "avg_docs_examined": 18994,
+        "avg_keys_examined": 0,
+        "avg_millis": 9.51,
+        "avg_nreturned": 1899,
+        "count": 150,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_orders",
+        "op": "getmore",
+        "ratio_docs_per_returned": 10.0,
+        "shape_hash": "532f1962da278c1ab698e5005c93352cff4a562e107da75317d4ccfdfa911664"
+      },
+      {
+        "avg_docs_examined": 20,
+        "avg_keys_examined": 20,
+        "avg_millis": 0.05,
+        "avg_nreturned": 20,
+        "count": 240,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_orders",
+        "op": "query",
+        "ratio_docs_per_returned": 1.0,
+        "shape_hash": "65e9213e3a94cc137c81d0e48431cfd0786e84beed576d8623aaabbd968ddcfc"
+      },
+      {
+        "avg_docs_examined": 1005,
+        "avg_keys_examined": 0,
+        "avg_millis": 0.17,
+        "avg_nreturned": 101,
+        "count": 150,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_orders",
+        "op": "query",
+        "ratio_docs_per_returned": 9.95,
+        "shape_hash": "80fd83a6d47ab2e8c8b497992a5eefacf7e5a8b97fb27daf9a55af560c445452"
+      },
+      {
+        "avg_docs_examined": 20000,
+        "avg_keys_examined": 0,
+        "avg_millis": 8.75,
+        "avg_nreturned": 1,
+        "count": 60,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_orders",
+        "op": "query",
+        "ratio_docs_per_returned": 20000.0,
+        "shape_hash": "f3ed909c013d80d3d5c7f1614a76dda4699f3287768518936a0f536915ea2a15"
+      },
+      {
+        "avg_docs_examined": 1,
+        "avg_keys_examined": 1,
+        "avg_millis": 0.01,
+        "avg_nreturned": 1,
+        "count": 240,
+        "database": "blitz_bad_mongo",
+        "ns": "blitz_bad_mongo.mg_seed_orders",
+        "op": "query",
+        "ratio_docs_per_returned": 1.0,
+        "shape_hash": "fa556e742e0c9f8ff93e81051ff3b8c552973d89429d39ae28ab6f613103673e"
+      }
+    ],
+    "entry_count": 6,
+    "present": true,
+    "sources": [
+      "blitz_bad_mongo"
+    ]
+  },
+  "schema_version": "1.0",
+  "scores": {
+    "performance": {
+      "applicable": 8,
+      "conformity_pct": 0.0,
+      "fail": 0,
+      "in_scope": 9,
+      "na": 1,
+      "out_of_scope": 0,
+      "pass": 8,
+      "score": 100.0
+    },
+    "scale": {
+      "definition": "100 * PASS / (PASS + FAIL) sur les contrôles applicables ; null si aucun contrôle applicable. NA exclus. Un score élevé signale une exposition confirmée sur l'axe.",
+      "higher_is_better": false,
+      "max": 100,
+      "metric": "risk_exposure_pct",
+      "min": 0
+    },
+    "security": {
+      "applicable": 3,
+      "conformity_pct": 0.0,
+      "fail": 0,
+      "in_scope": 3,
+      "na": 0,
+      "out_of_scope": 0,
+      "pass": 3,
+      "score": 100.0
+    },
+    "sharding": {
+      "applicable": 0,
+      "conformity_pct": null,
+      "fail": 0,
+      "in_scope": 0,
+      "na": 0,
+      "out_of_scope": 4,
+      "pass": 0,
+      "score": null
+    },
+    "stability": {
+      "applicable": 2,
+      "conformity_pct": 0.0,
+      "fail": 0,
+      "in_scope": 3,
+      "na": 1,
+      "out_of_scope": 0,
+      "pass": 2,
+      "score": 100.0
+    }
+  },
+  "security": {
+    "audit_log": {
+      "_present": false,
+      "_reason": "auditLog non configuré (Enterprise/Percona requis)"
+    },
+    "authentication_mechanisms": [
+      "MONGODB-X509",
+      "SCRAM-SHA-1",
+      "SCRAM-SHA-256"
+    ],
+    "authorization_enabled": false,
+    "localhost_auth_bypass": true,
+    "present": true,
+    "tls": {
+      "CAFile_present": false,
+      "allowInvalidCertificates": false,
+      "allowInvalidHostnames": false,
+      "certificateKeyFile_present": false,
+      "mode": "not_configured"
+    },
+    "users": [
+      {
+        "db": "admin",
+        "mechanisms": [
+          "SCRAM-SHA-1",
+          "SCRAM-SHA-256"
+        ],
+        "roles": [
+          {
+            "db": "admin",
+            "role": "root"
+          }
+        ],
+        "user": "mg_seed_overprivileged"
+      }
+    ]
+  },
+  "summary": {
+    "by_axis": {
+      "performance": {
+        "fail": 0,
+        "in_scope": 9,
+        "na": 1,
+        "out_of_scope": 0,
+        "pass": 8
+      },
+      "security": {
+        "fail": 0,
+        "in_scope": 3,
+        "na": 0,
+        "out_of_scope": 0,
+        "pass": 3
+      },
+      "sharding": {
+        "fail": 0,
+        "in_scope": 0,
+        "na": 0,
+        "out_of_scope": 4,
+        "pass": 0
+      },
+      "stability": {
+        "fail": 0,
+        "in_scope": 3,
+        "na": 1,
+        "out_of_scope": 0,
+        "pass": 2
+      }
+    },
+    "fail": 0,
+    "in_scope": 15,
+    "na": 2,
+    "out_of_scope": 4,
+    "pass": 13,
+    "total_controls": 19
+  },
+  "topology": {
+    "kind": "replica_set",
+    "member_count": 3,
+    "members": [
+      {
+        "health": 1,
+        "name": "mongo1:27017",
+        "optime_date": "2026-12-12T21:35:34.000Z",
+        "state": "PRIMARY",
+        "sync_source": ""
+      },
+      {
+        "health": 1,
+        "name": "mongo2:27017",
+        "optime_date": "2026-12-12T21:35:34.000Z",
+        "state": "SECONDARY",
+        "sync_source": "mongo1:27017"
+      },
+      {
+        "health": 1,
+        "name": "mongo3:27017",
+        "optime_date": "2026-12-12T21:35:34.000Z",
+        "state": "SECONDARY",
+        "sync_source": "mongo1:27017"
+      }
+    ],
+    "oplog": {
+      "configured_size_mb": 990,
+      "present": true,
+      "reason": null,
+      "too_short": true,
+      "window_hours": 0.04
+    },
+    "primary": "mongo1:27017",
+    "secondary_lag": {
+      "max_seconds": 0.0,
+      "members": [
+        {
+          "lag_seconds": 0.0,
+          "name": "mongo2:27017"
+        },
+        {
+          "lag_seconds": 0.0,
+          "name": "mongo3:27017"
+        }
+      ],
+      "threshold_seconds": 60,
+      "worst_member": "mongo2:27017"
+    },
+    "set_name": "rs0",
+    "write_concern": {
+      "default_read_concern": {
+        "level": "local"
+      },
+      "default_write_concern": {
+        "w": 1,
+        "wtimeout": 0
+      },
+      "majority": false
+    }
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "_family": "catalog",
+  "_database": "blitz_bad_mongo",
+  "_collected_at": "2026-12-12T21:35:48.065Z",
+  "db_stats": {
+    "db": "blitz_bad_mongo",
+    "collections": {
+      "high": 0,
+      "low": 6,
+      "unsigned": false
+    },
+    "views": {
+      "high": 0,
+      "low": 0,
+      "unsigned": false
+    },
+    "objects": {
+      "high": 0,
+      "low": 24031,
+      "unsigned": false
+    },
+    "dataSize": 2460167,
+    "storageSize": 811008,
+    "indexes": {
+      "high": 0,
+      "low": 14,
+      "unsigned": false
+    },
+    "indexSize": 1409024,
+    "totalSize": 2220032,
+    "fsUsedSize": 94631755776,
+    "fsTotalSize": 102888095744,
+    "ok": 1
+  },
+  "collections": [
+    {
+      "name": "mg_seed_wide",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_wide_bad",
+          "key": {
+            "status": 1,
+            "amount": 1,
+            "cust": 1,
+            "region": 1,
+            "created_at": 1,
+            "payload_prefix": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 119790,
+          "count": 1000,
+          "avgObjSize": 119,
+          "storageSize": 45056,
+          "totalIndexSize": 94208,
+          "indexSizes": {
+            "_id_": 40960,
+            "ix_seed_wide_bad": 53248
+          },
+          "nindexes": 2,
+          "totalSize": 139264,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 159315,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mg_seed_ttl",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_ttl_bad",
+          "key": {
+            "not_a_date": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": 31536000,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_ttl_ok",
+          "key": {
+            "ts": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": 2592000,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 2210,
+          "count": 30,
+          "avgObjSize": 73,
+          "storageSize": 24576,
+          "totalIndexSize": 106496,
+          "indexSizes": {
+            "_id_": 24576,
+            "ix_seed_ttl_bad": 40960,
+            "ix_seed_ttl_ok": 40960
+          },
+          "nindexes": 3,
+          "totalSize": 131072,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 46891,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mg_seed_orders",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_cust",
+          "key": {
+            "cust": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_status_amount",
+          "key": {
+            "status": 1,
+            "amount": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_never_used",
+          "key": {
+            "never_field": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 2148890,
+          "count": 20000,
+          "avgObjSize": 107,
+          "storageSize": 630784,
+          "totalIndexSize": 1032192,
+          "indexSizes": {
+            "_id_": 520192,
+            "ix_seed_cust": 225280,
+            "ix_seed_status_amount": 196608,
+            "ix_seed_never_used": 90112
+          },
+          "nindexes": 4,
+          "totalSize": 1662976,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 2921394,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 210,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 210,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mg_seed_noindex",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 151600,
+          "count": 2000,
+          "avgObjSize": 75,
+          "storageSize": 57344,
+          "totalIndexSize": 65536,
+          "indexSizes": {
+            "_id_": 65536
+          },
+          "nindexes": 1,
+          "totalSize": 122880,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 339623,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 120,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 120,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "blitz_seed_meta",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 1677,
+          "count": 1,
+          "avgObjSize": 1677,
+          "storageSize": 20480,
+          "totalIndexSize": 20480,
+          "indexSizes": {
+            "_id_": 20480
+          },
+          "nindexes": 1,
+          "totalSize": 40960,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 6536,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mg_seed_redundant",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_a",
+          "key": {
+            "a": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "ix_seed_a_b",
+          "key": {
+            "a": 1,
+            "b": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 36000,
+          "count": 1000,
+          "avgObjSize": 36,
+          "storageSize": 32768,
+          "totalIndexSize": 90112,
+          "indexSizes": {
+            "_id_": 40960,
+            "ix_seed_a": 24576,
+            "ix_seed_a_b": 24576
+          },
+          "nindexes": 3,
+          "totalSize": 122880,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 135805,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

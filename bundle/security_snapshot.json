@@ -1,0 +1,58 @@
+{
+  "_family": "security_snapshot",
+  "_collected_at": "2026-12-12T21:35:44.314Z",
+  "auth_enabled": false,
+  "authentication_mechanisms": [
+    "MONGODB-X509",
+    "SCRAM-SHA-1",
+    "SCRAM-SHA-256"
+  ],
+  "users": [
+    {
+      "user": "mg_seed_overprivileged",
+      "db": "admin",
+      "roles": [
+        {
+          "role": "root",
+          "db": "admin"
+        }
+      ],
+      "credential_types": {
+        "_present": false
+      },
+      "customData_present": false,
+      "mechanisms": [
+        "SCRAM-SHA-1",
+        "SCRAM-SHA-256"
+      ]
+    }
+  ],
+  "roles": [],
+  "tls": {
+    "mode": "not_configured",
+    "certificateKeyFile_present": false,
+    "CAFile_present": false,
+    "allowInvalidCertificates": false,
+    "allowInvalidHostnames": false
+  },
+  "bind_ip": {
+    "bindIp": "*",
+    "bindIpAll": false
+  },
+  "audit_log": {
+    "_present": false,
+    "_reason": "auditLog non configuré (Enterprise/Percona requis)"
+  },
+  "encryption_at_rest": {
+    "enabled": false
+  },
+  "javascript_enabled": null,
+  "localhost_auth_bypass": true,
+  "cmd_line_opts_filtered": {
+    "argv_count": 6,
+    "storage_engine": "wiredTiger",
+    "wiredTiger_cache_gb": 0.25,
+    "journaling_enabled": true,
+    "_zk_note": "argv filtré — seuls les flags moteur inclus"
+  }
+}

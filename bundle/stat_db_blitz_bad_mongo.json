@@ -1,0 +1,520 @@
+{
+  "_family": "stat",
+  "_database": "blitz_bad_mongo",
+  "_collected_at": "2026-12-12T21:35:48.922Z",
+  "_node": "mongo1",
+  "profiling_status": {
+    "was": 0,
+    "slowms": 100,
+    "sampleRate": 1,
+    "filter": null
+  },
+  "system_profile_digest": {
+    "_present": false,
+    "_reason": "profiler d\u00e9sactiv\u00e9 (was:0) \u2014 aucune visibilit\u00e9 sur les requ\u00eates lentes"
+  },
+  "collections_index_stats": [
+    {
+      "collection": "mg_seed_wide",
+      "index_stats": [
+        {
+          "name": "ix_seed_wide_bad",
+          "key": {
+            "status": 1,
+            "amount": 1,
+            "cust": 1,
+            "region": 1,
+            "created_at": 1,
+            "payload_prefix": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.580Z"
+          },
+          "spec": {
+            "key": {
+              "status": 1,
+              "amount": 1,
+              "cust": 1,
+              "region": 1,
+              "created_at": 1,
+              "payload_prefix": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.544Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "mg_seed_ttl",
+      "index_stats": [
+        {
+          "name": "ix_seed_ttl_ok",
+          "key": {
+            "ts": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.433Z"
+          },
+          "spec": {
+            "key": {
+              "ts": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": 2592000
+          },
+          "building": false
+        },
+        {
+          "name": "ix_seed_ttl_bad",
+          "key": {
+            "not_a_date": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.391Z"
+          },
+          "spec": {
+            "key": {
+              "not_a_date": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": 31536000
+          },
+          "building": false
+        },
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.373Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "mg_seed_orders",
+      "index_stats": [
+        {
+          "name": "ix_seed_status_amount",
+          "key": {
+            "status": 1,
+            "amount": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 240,
+            "since": "2026-12-12T21:33:27.137Z"
+          },
+          "spec": {
+            "key": {
+              "status": 1,
+              "amount": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:26.508Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "ix_seed_cust",
+          "key": {
+            "cust": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 240,
+            "since": "2026-12-12T21:33:27.034Z"
+          },
+          "spec": {
+            "key": {
+              "cust": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "ix_seed_never_used",
+          "key": {
+            "never_field": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:32.277Z"
+          },
+          "spec": {
+            "key": {
+              "never_field": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "mg_seed_noindex",
+      "index_stats": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.484Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "blitz_seed_meta",
+      "index_stats": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 2,
+            "since": "2026-12-12T21:33:25.371Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "mg_seed_redundant",
+      "index_stats": [
+        {
+          "name": "ix_seed_a",
+          "key": {
+            "a": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.268Z"
+          },
+          "spec": {
+            "key": {
+              "a": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "ix_seed_a_b",
+          "key": {
+            "a": 1,
+            "b": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.310Z"
+          },
+          "spec": {
+            "key": {
+              "a": 1,
+              "b": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:27.237Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    }
+  ],
+  "collections_ops_counters": [
+    {
+      "collection": "mg_seed_wide",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "mg_seed_ttl",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "mg_seed_orders",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 210,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 210,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "mg_seed_noindex",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 120,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 120,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "blitz_seed_meta",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "mg_seed_redundant",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          }
+        }
+      }
+    }
+  ],
+  "seed_profile_digest": [
+    {
+      "op": "query",
+      "ns": "blitz_bad_mongo.mg_seed_orders",
+      "shape_hash": "fa556e742e0c9f8ff93e81051ff3b8c552973d89429d39ae28ab6f613103673e",
+      "count": 240,
+      "avgDocsExamined": 1,
+      "avgKeysExamined": 1,
+      "avgNreturned": 1,
+      "avgMillis": 0.01,
+      "ratio_docs_per_returned": 1
+    },
+    {
+      "op": "query",
+      "ns": "blitz_bad_mongo.mg_seed_orders",
+      "shape_hash": "65e9213e3a94cc137c81d0e48431cfd0786e84beed576d8623aaabbd968ddcfc",
+      "count": 240,
+      "avgDocsExamined": 20,
+      "avgKeysExamined": 20,
+      "avgNreturned": 20,
+      "avgMillis": 0.05,
+      "ratio_docs_per_returned": 1
+    },
+    {
+      "op": "query",
+      "ns": "blitz_bad_mongo.mg_seed_orders",
+      "shape_hash": "80fd83a6d47ab2e8c8b497992a5eefacf7e5a8b97fb27daf9a55af560c445452",
+      "count": 150,
+      "avgDocsExamined": 1005.5,
+      "avgKeysExamined": 0,
+      "avgNreturned": 101,
+      "avgMillis": 0.17,
+      "ratio_docs_per_returned": 9.96
+    },
+    {
+      "op": "getmore",
+      "ns": "blitz_bad_mongo.mg_seed_orders",
+      "shape_hash": "532f1962da278c1ab698e5005c93352cff4a562e107da75317d4ccfdfa911664",
+      "count": 150,
+      "avgDocsExamined": 18994.5,
+      "avgKeysExamined": 0,
+      "avgNreturned": 1899,
+      "avgMillis": 9.51,
+      "ratio_docs_per_returned": 10
+    },
+    {
+      "op": "query",
+      "ns": "blitz_bad_mongo.mg_seed_orders",
+      "shape_hash": "f3ed909c013d80d3d5c7f1614a76dda4699f3287768518936a0f536915ea2a15",
+      "count": 60,
+      "avgDocsExamined": 20000,
+      "avgKeysExamined": 0,
+      "avgNreturned": 1,
+      "avgMillis": 8.75,
+      "ratio_docs_per_returned": 20000
+    },
+    {
+      "op": "query",
+      "ns": "blitz_bad_mongo.mg_seed_noindex",
+      "shape_hash": "f615ff5a992fcdae068688107480cc2791a1d8332b2f23a5f044236b634c1582",
+      "count": 120,
+      "avgDocsExamined": 2000,
+      "avgKeysExamined": 0,
+      "avgNreturned": 40,
+      "avgMillis": 0.29,
+      "ratio_docs_per_returned": 50
+    }
+  ]
+}

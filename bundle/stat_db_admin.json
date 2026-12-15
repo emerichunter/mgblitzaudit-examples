@@ -1,0 +1,175 @@
+{
+  "_family": "stat",
+  "_database": "admin",
+  "_collected_at": "2026-12-12T21:35:46.544Z",
+  "_node": "mongo1",
+  "profiling_status": {
+    "was": 0,
+    "slowms": 100,
+    "sampleRate": 1,
+    "filter": null
+  },
+  "system_profile_digest": {
+    "_present": false,
+    "_reason": "profiler d\u00e9sactiv\u00e9 (was:0) \u2014 aucune visibilit\u00e9 sur les requ\u00eates lentes"
+  },
+  "collections_index_stats": [
+    {
+      "collection": "system.users",
+      "index_stats": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:25.560Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        },
+        {
+          "name": "user_1_db_1",
+          "key": {
+            "user": 1,
+            "db": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 5,
+            "since": "2026-12-12T21:33:25.564Z"
+          },
+          "spec": {
+            "key": {
+              "user": 1,
+              "db": 1
+            },
+            "unique": true,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "system.keys",
+      "index_stats": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 0,
+            "since": "2026-12-12T21:33:14.818Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    },
+    {
+      "collection": "system.version",
+      "index_stats": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "host": "mongo1:27017",
+          "accesses": {
+            "ops": 6,
+            "since": "2026-12-12T21:33:03.469Z"
+          },
+          "spec": {
+            "key": {
+              "_id": 1
+            },
+            "unique": false,
+            "sparse": false,
+            "expireAfterSeconds": null
+          },
+          "building": false
+        }
+      ],
+      "_error": null
+    }
+  ],
+  "collections_ops_counters": [
+    {
+      "collection": "system.users",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 0,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "system.keys",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 1,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 1,
+            "unsigned": false
+          }
+        }
+      }
+    },
+    {
+      "collection": "system.version",
+      "queryExecStats": {
+        "collectionScans": {
+          "total": {
+            "high": 0,
+            "low": 2,
+            "unsigned": false
+          },
+          "nonTailable": {
+            "high": 0,
+            "low": 2,
+            "unsigned": false
+          }
+        }
+      }
+    }
+  ],
+  "seed_profile_digest": {
+    "_present": false,
+    "_reason": "collection blitz_seed_meta absente (seed non jou\u00e9 ?)"
+  }
+}

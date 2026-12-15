@@ -1,0 +1,266 @@
+{
+  "_family": "catalog",
+  "_database": "admin",
+  "_collected_at": "2026-12-12T21:35:45.765Z",
+  "db_stats": {
+    "db": "admin",
+    "collections": {
+      "high": 0,
+      "low": 3,
+      "unsigned": false
+    },
+    "views": {
+      "high": 0,
+      "low": 0,
+      "unsigned": false
+    },
+    "objects": {
+      "high": 0,
+      "low": 5,
+      "unsigned": false
+    },
+    "dataSize": 832,
+    "storageSize": 77824,
+    "indexes": {
+      "high": 0,
+      "low": 4,
+      "unsigned": false
+    },
+    "indexSize": 98304,
+    "totalSize": 176128,
+    "fsUsedSize": 94631653376,
+    "fsTotalSize": 102888095744,
+    "ok": 1
+  },
+  "collections": [
+    {
+      "name": "system.users",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        },
+        {
+          "name": "user_1_db_1",
+          "key": {
+            "user": 1,
+            "db": 1
+          },
+          "unique": true,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 558,
+          "count": 1,
+          "avgObjSize": 558,
+          "storageSize": 20480,
+          "totalIndexSize": 40960,
+          "indexSizes": {
+            "_id_": 20480,
+            "user_1_db_1": 20480
+          },
+          "nindexes": 2,
+          "totalSize": 61440,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 3198,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 0,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "system.keys",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 170,
+          "count": 2,
+          "avgObjSize": 85,
+          "storageSize": 20480,
+          "totalIndexSize": 20480,
+          "indexSizes": {
+            "_id_": 20480
+          },
+          "nindexes": 1,
+          "totalSize": 40960,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 880,
+              "bytes read into cache": 0
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 1,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 1,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "system.version",
+      "type": "collection",
+      "options": {
+        "capped": false,
+        "size": null,
+        "max": null,
+        "validationLevel": null,
+        "validationAction": null,
+        "validator": null,
+        "_validator_present": false
+      },
+      "idIndex": {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          },
+          "unique": false,
+          "sparse": false,
+          "background": false,
+          "expireAfterSeconds": null,
+          "partialFilterExpression": null,
+          "weights": null,
+          "2dsphereIndexVersion": null,
+          "v": 2
+        }
+      ],
+      "coll_stats": {
+        "storageStats": {
+          "size": 104,
+          "count": 2,
+          "avgObjSize": 52,
+          "storageSize": 36864,
+          "totalIndexSize": 36864,
+          "indexSizes": {
+            "_id_": 36864
+          },
+          "nindexes": 1,
+          "totalSize": 73728,
+          "wiredTiger": {
+            "creationString": "access_pattern_hint=none,allocation_size=4KB,app_metadata=(formatVersion=1),assert=(commit_timestamp=none,durable_timestamp=none,read_timestamp=none,write_timestamp=off),block_allocation=best,block_compressor=snappy,cache_resident=false,checksum=on,colgroups=,collator=,columns=,dictionary=0,encryption=(keyid=,name=),exclusive=false,extractor=,format=btree,huffman_key=,huffman_value=,ignore_in_memory_cache_size=false,immutable=false,import=(compare_timestamp=oldest_timestamp,enabled=false,file_metadata=,metadata_file=,panic_corrupt=true,repair=false),internal_item_max=0,internal_key_max=0,internal_key_truncate=true,internal_page_max=4KB,key_format=q,key_gap=10,leaf_item_max=0,leaf_key_max=0,leaf_page_max=32KB,leaf_value_max=64MB,log=(enabled=false),lsm=(auto_throttle=true,bloom=true,bloom_bit_count=16,bloom_config=,bloom_hash_count=8,bloom_oldest=false,chunk_count_limit=0,chunk_max=5GB,chunk_size=10MB,merge_custom=(prefix=,start_generation=0,suffix=),merge_max=15,merge_min=0),memory_page_image_max=0,memory_page_max=10m,os_cache_dirty_max=0,os_cache_max=0,prefix_compression=false,prefix_compression_min=4,source=,split_deepen_min_child=0,split_deepen_per_child=0,split_pct=90,tiered_storage=(auth_token=,bucket=,bucket_prefix=,cache_directory=,local_retention=300,name=,object_target_size=0),type=file,value_format=u,verbose=[],write_timestamp_usage=none",
+            "cache": {
+              "bytes currently in the cache": 791,
+              "bytes read into cache": 102
+            }
+          }
+        },
+        "queryExecStats": {
+          "collectionScans": {
+            "total": {
+              "high": 0,
+              "low": 2,
+              "unsigned": false
+            },
+            "nonTailable": {
+              "high": 0,
+              "low": 2,
+              "unsigned": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "mgblitz_version": "1.0",
+  "generated_at": "2026-12-12T21:35:49Z",
+  "mongodb_version": "8.0.40",
+  "major_version": 8,
+  "minor_version": 0,
+  "is_percona": false,
+  "topology": "replica_set",
+  "set_name": "rs0",
+  "nodes_expected": ["mongo1:27017", "mongo2:27017", "mongo3:27017"],
+  "nodes_collected": ["mongo1:27017", "mongo2:27017", "mongo3:27017"],
+  "shards": [],
+  "databases": ["admin", "blitz_bad_mongo"],
+  "files": [
+  {
+    "name": "SHA256SUMS",
+    "size_bytes": 828,
+    "modified": "2026-12-12T21:35:49Z",
+    "sha256": "33eec68179e6fefddd53d367e4d6956174d3ec92a90cfce50aaa6d06b6e2d8c0"
+  },
+  {
+    "name": "catalog_db_admin.json",
+    "size_bytes": 10103,
+    "modified": "2026-12-12T21:35:45Z",
+    "sha256": "0add733b0d4d80af914b8451fd9694e327710afe0064bf533f6cf1e2f0435921"
+  },
+  {
+    "name": "catalog_db_blitz_bad_mongo.json",
+    "size_bytes": 22215,
+    "modified": "2026-12-12T21:35:48Z",
+    "sha256": "f366c857435ca5559b76f23182e32a2fb4366fe09cdf8651aaa08a79361e2645"
+  },
+  {
+    "name": "cluster_snapshot.json",
+    "size_bytes": 4301,
+    "modified": "2026-12-12T21:35:41Z",
+    "sha256": "3341eb382e69d7696ac614708556e5eed1e8cd6095e89a2007ba50755526a037"
+  },
+  {
+    "name": "node_mongo1_27017.json",
+    "size_bytes": 22517,
+    "modified": "2026-12-12T21:35:42Z",
+    "sha256": "d06a6bdf65465d470ae144fa2ad10883386d484ce18245e23d51f00a6da5d7d8"
+  },
+  {
+    "name": "node_mongo2_27017.json",
+    "size_bytes": 22250,
+    "modified": "2026-12-12T21:35:42Z",
+    "sha256": "f2181222cd6affc88a52008215eed4af2a232d432045ead57763d6e9b45a8364"
+  },
+  {
+    "name": "node_mongo3_27017.json",
+    "size_bytes": 22118,
+    "modified": "2026-12-12T21:35:43Z",
+    "sha256": "0613cdab479a3bc4137c01e779192f6d65f67ec7d17217cbad8fac977622b75b"
+  },
+  {
+    "name": "security_snapshot.json",
+    "size_bytes": 1286,
+    "modified": "2026-12-12T21:35:44Z",
+    "sha256": "58382d51617d1e5363ea4e0fccd4462ffe751a10b1a32a35ae30b937ed9fdabd"
+  },
+  {
+    "name": "stat_db_admin.json",
+    "size_bytes": 3812,
+    "modified": "2026-12-12T21:35:47Z",
+    "sha256": "4dd1fbe3fae4e70bc0684827fc3b4acfa563ede9cfceacc3e8f321cbdb98bca9"
+  },
+  {
+    "name": "stat_db_blitz_bad_mongo.json",
+    "size_bytes": 12134,
+    "modified": "2026-12-12T21:35:49Z",
+    "sha256": "5bb0cbf206c1d9bc30eb0ea0aa1bd7fbd67e7ad1cc9ca3ca643d6533e7873974"
+  }
+]
+}

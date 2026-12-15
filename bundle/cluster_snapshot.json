@@ -1,0 +1,181 @@
+{
+  "_family": "cluster_snapshot",
+  "_collected_at": "2026-12-12T21:35:41.513Z",
+  "topology": "replica_set",
+  "hello": {
+    "isWritablePrimary": true,
+    "maxWireVersion": 25,
+    "setName": "rs0",
+    "msg": null,
+    "hosts": [
+      "mongo1:27017",
+      "mongo2:27017",
+      "mongo3:27017"
+    ],
+    "primary": "mongo1:27017",
+    "me": "mongo1:27017",
+    "setVersion": 1,
+    "electionId": "7fffffff0000000000000001"
+  },
+  "rs_status": {
+    "set": "rs0",
+    "date": "2026-12-12T21:35:41.528Z",
+    "myState": 1,
+    "term": {
+      "high": 0,
+      "low": 1,
+      "unsigned": false
+    },
+    "heartbeatIntervalMillis": {
+      "high": 0,
+      "low": 2000,
+      "unsigned": false
+    },
+    "members": [
+      {
+        "id": 0,
+        "name": "mongo1:27017",
+        "health": 1,
+        "state": 1,
+        "stateStr": "PRIMARY",
+        "uptime": 169,
+        "optimeDate": "2026-12-12T21:35:34.000Z",
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "",
+        "syncSourceId": -1,
+        "configVersion": 1,
+        "configTerm": 1
+      },
+      {
+        "id": 1,
+        "name": "mongo2:27017",
+        "health": 1,
+        "state": 2,
+        "stateStr": "SECONDARY",
+        "uptime": 157,
+        "optimeDate": "2026-12-12T21:35:34.000Z",
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "mongo1:27017",
+        "syncSourceId": 0,
+        "pingMs": {
+          "high": 0,
+          "low": 0,
+          "unsigned": false
+        },
+        "configVersion": 1,
+        "configTerm": 1
+      },
+      {
+        "id": 2,
+        "name": "mongo3:27017",
+        "health": 1,
+        "state": 2,
+        "stateStr": "SECONDARY",
+        "uptime": 157,
+        "optimeDate": "2026-12-12T21:35:34.000Z",
+        "lastHeartbeatMessage": "",
+        "syncSourceHost": "mongo1:27017",
+        "syncSourceId": 0,
+        "pingMs": {
+          "high": 0,
+          "low": 0,
+          "unsigned": false
+        },
+        "configVersion": 1,
+        "configTerm": 1
+      }
+    ]
+  },
+  "rs_conf": {
+    "_id": "rs0",
+    "version": 1,
+    "term": 1,
+    "members": [
+      {
+        "id": 0,
+        "host": "mongo1:27017",
+        "arbiterOnly": false,
+        "buildIndexes": true,
+        "hidden": false,
+        "priority": 1,
+        "votes": 1,
+        "slaveDelay": {
+          "high": 0,
+          "low": 0,
+          "unsigned": false
+        },
+        "tags": {}
+      },
+      {
+        "id": 1,
+        "host": "mongo2:27017",
+        "arbiterOnly": false,
+        "buildIndexes": true,
+        "hidden": false,
+        "priority": 1,
+        "votes": 1,
+        "slaveDelay": {
+          "high": 0,
+          "low": 0,
+          "unsigned": false
+        },
+        "tags": {}
+      },
+      {
+        "id": 2,
+        "host": "mongo3:27017",
+        "arbiterOnly": false,
+        "buildIndexes": true,
+        "hidden": false,
+        "priority": 1,
+        "votes": 1,
+        "slaveDelay": {
+          "high": 0,
+          "low": 0,
+          "unsigned": false
+        },
+        "tags": {}
+      }
+    ],
+    "settings": {
+      "chainingAllowed": true,
+      "heartbeatIntervalMillis": 2000,
+      "heartbeatTimeoutSecs": 10,
+      "electionTimeoutMillis": 10000,
+      "catchUpTimeoutMillis": -1,
+      "getLastErrorModes": {},
+      "getLastErrorDefaults": {
+        "w": 1,
+        "wtimeout": 0
+      }
+    }
+  },
+  "replication_info": null,
+  "default_rw_concern": {
+    "defaultWriteConcern": {
+      "w": 1,
+      "wtimeout": 0
+    },
+    "defaultReadConcern": {
+      "level": "local"
+    },
+    "updateOpTime": {
+      "$timestamp": "7718533882814922760"
+    },
+    "updateWallClockTime": "2026-12-12T21:33:32.350Z",
+    "localUpdateWallClockTime": "2026-12-12T21:33:32.350Z"
+  },
+  "sharding": {
+    "present": false,
+    "_reason": "non shardé ou non détecté"
+  },
+  "oplog": {
+    "configured_size_mb": 990,
+    "log_length_start_to_end": 151,
+    "log_length_start_to_end_hours": 0.04,
+    "tFirst": "Sat Dec 12 2026 21:33:03 GMT+0000 (Coordinated Universal Time)",
+    "tLast": "Sat Dec 12 2026 21:35:34 GMT+0000 (Coordinated Universal Time)",
+    "now": "Sat Dec 12 2026 21:35:41 GMT+0000 (Coordinated Universal Time)",
+    "_note": "fenêtre instantanée — peut varier fortement selon le débit d'écriture"
+  }
+}
